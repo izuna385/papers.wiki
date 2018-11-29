@@ -1,8 +1,5 @@
 [[https://pdfs.semanticscholar.org/3bca/812430598bb5bd42ddf16ee5c1dfc6b2eeee.pdf][Intra-sentential Zero Anaphora Resolution　using Subject Sharing Recognition]]
 
-* 一言でいうと？
-  主語共有性を利用して、ゼロ照応の部分問題をより正確に(Precisionをあげて)解く
-* 三大要約
 ** 何を解こうとしているのか
    主語を共有している形のゼロ照応\\
    特に，共有された主語の性質を主語共有性と呼ぶ
