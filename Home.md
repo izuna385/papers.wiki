@@ -2,6 +2,6 @@ Welcome to the papers wiki!
 
 [NER](NER/NER)
 
-[Entity linking](EL/Entity-linking)
+[Entity linking](EL/Entity-Linking)
 
-[Dataset](dataset/Dataset) 
+[Dataset](dataset/Dataset)
