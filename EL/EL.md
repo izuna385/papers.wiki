@@ -1,2 +1,2 @@
 # Entity linking
-[Learning Named Entity Tagger using Domain-Specific Dictionary](./Lerarning_Named_Entity_Tagger_using_Domain-Specific_Dictionary)
+[Entity Linking via Joint Encoding of Types,Descriptions,and_Context](./Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context)
