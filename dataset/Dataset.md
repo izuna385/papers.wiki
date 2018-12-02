@@ -10,4 +10,4 @@
 
 # Knowledge base/graph
 
-* **Crosswikis** : a dictionary computed from a Google crawl of the web that stores the frequency with which a mention links to a particular entity. see [here]("./Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context")
+* **Crosswikis** : a dictionary computed from a Google crawl of the web that stores the frequency with which a mention links to a particular entity. see [here](./Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context)
