@@ -34,7 +34,7 @@ submitted at EMNLP2017
 
 * Model
 
-![model](wiki/img/00100.png)
+![model](img/00100.png)
 
 * 各情報のencodingは次の通り。
 
