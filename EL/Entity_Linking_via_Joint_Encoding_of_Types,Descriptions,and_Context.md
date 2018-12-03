@@ -11,18 +11,24 @@ submitted at EMNLP2017
 
 ## Research Question
 
-* KBの一部の欠損に対してrobustなモデルを作る。
+* 既存のneural entity linkingモデルは、与えられた（正解リンク付き）データセットを分割しそのデータセットの中で学習させていたり（これはデータセットのoverfitから避けられるべき）、domain-specificな正解リンクアノテーションデータを大量に必要とする。これらのモデルは現実の状況に対応しにくい、つまり、新しいエンティティが常に出現している現実に対して、ある限られたデータセット下でtrainしたlinking model は、
+
+  * まだ今までKBに対応する正解mentionを与えられていないentity の検出に極めて弱く、
+  * かつ新entityが出現するたびに正解リンクデータを付与しモデルをretrainしなくてはいけない。
+
+
 
 ## Approach  
 
-* Entityがmentionされているcontext、entityのdescription,KB内のentity typingをjointlyに学習させる。メリットは？（単に情報量が多いということ以外で）→ KBのentityの要素の一部が欠損していたとしても、他の情報があればrobustに学習をすすめることが可能である。
+* RQに対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
 
+* 学習された上記の各 encoderがすでに存在している状態を考える。KBに新しいentityが追加された場合(descriptionのみ、typingのみ、descriptionとtypingの両方)、descriptionとtypingのどちらかが欠損していれば、欠損に対する　Loss function（図参照）が最適化されるようなembeddingをセットする。descriptionとtypingが両方存在する場合、それぞれを各encoderに通して得られたembeddingのsimilarityが高くなるように（つまり、対応する各Loss fnctionを最適化するように）encoderをアップデートする。
 
 ### memo
 
 * Model
 
-![model](img/00100.png)
+![model](wiki/img/00100.png)
 
 * 各情報のencodingは次の通り。
 
