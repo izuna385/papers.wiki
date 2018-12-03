@@ -8,18 +8,18 @@ submitted at EMNLP2017
 
 ## Task
 * task はentity linking
-* hand featureなしでend-to-end でneuralのみ、かつdomain特化でないモデルを作ることが目標
-* KBの一部の欠損に対してrobustなモデルを作る。
-* new entityが出現した時に、representation re-trainingが必要ないモデルを作る。
-
 
 ## Research Question
-* Entityがmentionされているcontext、entityのdescription,KB内のentity typingの３つをentity linkingの手がかりにする。multiple jointly learning自体が新しいということ。
 
-* jointlyに学習させることのメリットは？（単に情報量が多いということ以外で）→ KBのentityの要素の一部が欠損していたとしても、他の情報があればrobustに学習をすすめることが可能である。
-
+* KBの一部の欠損に対してrobustなモデルを作る。
 
 ## Approach  
+
+* Entityがmentionされているcontext、entityのdescription,KB内のentity typingをjointlyに学習させる。メリットは？（単に情報量が多いということ以外で）→ KBのentityの要素の一部が欠損していたとしても、他の情報があればrobustに学習をすすめることが可能である。
+
+
+### memo
+
 * Model
 
 ![model](img/00100.png)
