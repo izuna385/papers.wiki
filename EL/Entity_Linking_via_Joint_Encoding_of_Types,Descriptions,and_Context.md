@@ -58,4 +58,6 @@ submitted at EMNLP2017
 
   * train時は、mention vector が正しく属するentity を予測できるようなLoss関数を設定し、context encoderとtyping entity を同時に学習させる。
 
+  * descriptionとtypingが両方存在する場合、それぞれを各encoderに通して得られたembeddingのsimilarityが高くなるように（つまり、対応する各Loss fnctionを最適化するように）encoderをアップデートする。
+
 written 2018-12-02
