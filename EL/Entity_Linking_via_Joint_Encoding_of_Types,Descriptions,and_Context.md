@@ -15,17 +15,18 @@ submitted at EMNLP2017
 
 * これらのモデルは現実の状況に対応しにくい、つまり、新しいエンティティが常に出現している現実に対して、ある限られたデータセット下でtrainしたlinking model は、
 
-  * まだ今までKBに対応する正解mentionを与えられていないentity の検出に極めて弱く、
+  * (A)新entityが出現するたびに正解リンクデータを付与しモデルをretrainしなくてはいけない。
 
-  * かつ新entityが出現するたびに正解リンクデータを付与しモデルをretrainしなくてはいけない。
+  * (B)まだ今までKBに対応する正解mentionを与えられていないentity の検出に極めて弱い。
+
 
 
 
 ## Approach  
 
-* RQに対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
+* (A)に対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
 
-* 学習された上記の各 encoderがすでに存在している状態を考える。KBに新しいentityが追加された場合(descriptionのみ、typingのみ、descriptionとtypingの両方)、descriptionとtypingのどちらかが欠損していれば、欠損に対する　Loss function（図参照）が最適化されるようなembeddingをセットする。descriptionとtypingが両方存在する場合、それぞれを各encoderに通して得られたembeddingのsimilarityが高くなるように（つまり、対応する各Loss fnctionを最適化するように）encoderをアップデートする。
+* (B)に対するアプローチ: 学習された上記の各 encoderがすでに存在している状態を考える。KBに新しいentityが追加された場合(descriptionのみ、typingのみ、descriptionとtypingの両方)、descriptionとtypingのどちらかが欠損していれば、欠損に対する　Loss function（図参照）が最適化されるようなembeddingをセットする。descriptionとtypingが両方存在する場合、それぞれを各encoderに通して得られたembeddingのsimilarityが高くなるように（つまり、対応する各Loss fnctionを最適化するように）encoderをアップデートする。
 
 ----
 
