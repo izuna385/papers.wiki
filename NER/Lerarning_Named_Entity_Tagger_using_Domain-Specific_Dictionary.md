@@ -24,7 +24,7 @@ submitted 2018/09
 
   * 一つのwordごとにタグを予測する代わりに、今見ているwordと次のwordが同じentity mentionに属するかどうかを学習させる。(Tie or Break)
 
-    ![model](./img/00103.png)
+    ![model](./img/00102.png)
 
 * BC5CDR,NCBI-Disease,LaptopReviewにてそれぞれ実験
 
