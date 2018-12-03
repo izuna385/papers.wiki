@@ -20,11 +20,11 @@ submitted 2018/09
 
   * 既存のLSTM-CRFを、multilabel付与が出来るように改造,例えば、あるwordが{Chemical,Disease}のentityに属すると判定されたのであれば、そのwordは{Chemical,Disease}と{I,B,E,S}の計2*4=8タグの可能性を検討する。
 
-  ![model](img/00101.png)
+    ![model](img/00101.png)
 
   * 一つのwordごとにタグを予測する代わりに、今見ているwordと次のwordが同じentity mentionに属するかどうかを学習させる。(Tie or Break)
 
-  ![model](img/00103.png)
+    ![model](img/00103.png)
 
 * BC5CDR,NCBI-Disease,LaptopReviewにてそれぞれ実験
 
