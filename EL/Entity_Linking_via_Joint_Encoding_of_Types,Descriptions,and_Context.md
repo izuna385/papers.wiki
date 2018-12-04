@@ -11,26 +11,35 @@ submitted at EMNLP2017
 
 ## Research Question
 
-* 既存のneural entity linkingモデルは、与えられた（正解リンク付き）データセットを分割しそのデータセットの中で学習させていたり（これはデータセットのoverfitから避けられるべき）、domain-specificな正解リンクアノテーションデータを大量に必要とする。
+linking 正解trainデータありきのモデルは、KBの実情に対応していない。その具体例として
 
-* これらのモデルは現実の状況に対応しにくい、つまり、新しいエンティティが常に出現している現実に対して、ある限られたデータセット下でtrainしたlinking model は、
+* KBに常に新entityが追加されれば、その度にre-training の手間が必要(1)
 
-  * (A)新entityが出現するたびに正解リンクデータを付与しモデルをretrainしなくてはいけない。
+* 正解mentionがtrainデータに無い新entityの検出に極めて弱い(2)
 
-  * (B)まだ今までKBに対応する正解link mentionを与えられていないentity の検出に極めて弱い。
+* KBに追加された新entityは、一部の情報を持っていないこともある。(3)
 
+* domain-specificなtrainデータの場合、正解link annotationを用意すること自体が高コスト(4)
 
+## Approach
 
+これらを解決でき、かつ情報が密なentity embeddingを吐くモデルを提案した。主役はlinking algorithmではなく、entity embeddingを上の課題を解決しつつどう作るか？
 
-## Approach  
+そのために
+
+* train時に各要素(local/global context, entity type/description)のencoderを独立させた(for 1,4)
+
+* 要素欠損のあるKB内のentity について、他の情報から欠損した要素を推論する最適化関数を定義することで、欠損に対応するembeddingを推定する機構を提案した。(for2,3)
+
+* 上記の手続きを経て得た各要素(local/global context, entity type/description)のembeddingを統合することで、旧entityにも新entityに対してもdense な表現(entity embedding)を与えるモデルを提案した。
+
+---
+
+### memo
 
 * (A)に対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
 
 * (B)に対するアプローチ: 学習された上記の各 encoderがすでに存在している状態を考える。KBに新しいentityが追加された場合(descriptionのみ、typingのみ、descriptionとtypingの両方)、descriptionとtypingのどちらかが欠損していれば、欠損に対する　Loss function（図参照）が最適化されるようなembeddingをセットする。これによって得られたembeddingを用いてlinkingを試みる。
-
-----
-
-### memo
 
 * Model
 
