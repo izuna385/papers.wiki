@@ -23,7 +23,9 @@ linking 正解trainデータありきのモデルは、KBの実情に対応し�
 
 ## Approach
 
-これらを解決でき、かつ情報が密なentity embeddingを吐くモデルを提案した。主役はlinking algorithmではなく、entity embeddingを上の課題を解決しつつどう作るか？
+これらを解決でき、かつ情報が密なentity embedding( ≡ link候補を探す時に用いるembedding) を吐くモデルを提案した。
+
+主役はlinking algorithmではなく、entity embeddingをどう作るか？
 
 そのために
 
