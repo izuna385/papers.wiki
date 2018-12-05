@@ -30,6 +30,14 @@ submitted 2018/09
 
 ## memo
 
+Approach に対応する図はそれぞれ以下
+
+  * Tie or Break
+  ![tieorbreak](./img/00102.png)
+
+  * 一文内の全タグの予測
+  ![CRF](./img/00101.png)
+
 * 同じwordに対して異なるtypingが付与される可能性にどう対処するか？（例えば略語などが分かりやすいが、同じ'OD'でもtreatment-Single, disease-Singleなどある同じwordに対して別typingが付与される可能性がある）
 
   *   既存のLSTM-CRFを、multilabel付与が出来るように改造,例えば、あるwordが{Chemical,Disease}のentityに属すると判定されたのであれば、そのwordは{Chemical,Disease}と{I,B,E,S}の計2*4=8タグの可能性を検討する。
