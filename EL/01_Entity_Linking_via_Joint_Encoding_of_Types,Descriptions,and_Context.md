@@ -11,33 +11,22 @@ submitted at EMNLP2017
 
 ## Research Question
 
-linking 正解trainデータありきのモデルは、KBの実情に対応していない。その具体例として
-
-* KBに常に新entityが追加されれば、その度にre-training の手間が必要(1)
-
-* 正解mentionがtrainデータに無い新entityの検出に極めて弱い(2)
-
-* KBに追加された新entityは、一部の情報を持っていないこともある。(3)
-
-* domain-specificなtrainデータの場合、正解link annotationを用意すること自体が高コスト(4)
+* KBとコンテクストの情報をそれぞれ様々な側面から捉えて、linkingに活かせないか？
 
 ## Approach
 
-これらを解決でき、かつ情報が密なentity embedding( ≡ link候補を探す時に用いるembedding) を吐くモデルを提案した。
+各情報を全て考慮したembeddingを出力するモデルの提案。
 
-主役はlinking algorithmではなく、entity embeddingをどう作るか？
+* train時に各要素(local/global context, entity type/description)のencoderを作る。
 
-そのために
+* 要素欠損のあるKB内のentity については、他の情報から欠損した要素を推論する最適化関数を定義することで、欠損に対応するembeddingを推定する
 
-* train時に各要素(local/global context, entity type/description)のencoderを独立させた(for 1,4)
-
-* 要素欠損のあるKB内のentity について、他の情報から欠損した要素を推論する最適化関数を定義することで、欠損に対応するembeddingを推定する機構を提案した。(for2,3)
-
-* 上記の手続きを経て得た各要素(local/global context, entity type/description)のembeddingを統合することで、旧entityにも新entityに対してもdense な表現(entity embedding)を与えるモデルを提案した。
+上記の手続きを経て得た各embeddingを統合することで、dense な entity embeddingを獲得する。
 
 ---
 
 ### memo
+
 
 * (A)に対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
 
