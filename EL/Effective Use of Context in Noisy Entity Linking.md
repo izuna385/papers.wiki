@@ -28,5 +28,7 @@ Noisy text下でのEntity Linking(Entity Disambiguation)
 
 * Noisy text(Ex.Twitter,Snapchat,その他dialog)環境下でのentity linkingは、通常のnews記事などのテキストにおける、local,context,他のEntityの情報を全てaggregateして特定できるとは限らず、狭いcontxt window下でdisambiguationしなくてはならないという制約がある。(これはRQと言うより一般論)
 
+* model
+![model](./img/00103.png)
 
 written 2018-12-05
