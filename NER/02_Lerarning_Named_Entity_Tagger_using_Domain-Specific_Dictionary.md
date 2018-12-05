@@ -10,12 +10,22 @@ submitted 2018/09
 
 ## Research Question
 
-* 既存のdistant supervision taggerの予測schemeが良い精度(良くないのはなんで？修正)を出していないことに対して、新しい予測schemeを提案できないか。
+* tag annotationデータ無しで、辞書のみからtaggerを作りたい。
+
+* 既存のdistant supervision taggerの予測schemeが良い精度を出していない。原因は主に
+
+  * 辞書にないentityをexact-matchでは検出できない。
+
+  * 辞書matchしたが、正解とは異なるtaggingを隣接entityに振ってしまった場合に、それを不正解扱いにしてしまう。
+
+  上記の問題を対して、新しい予測schemeを提案したい。
 
 
 ## Approach
 
-  * 一つのwordごとにタグを予測する代わりに、今見ているwordと次のwordが同じentity mentionに属するかどうかを学習させる。(Tie or Break)
+  * 一つのwordごとにタグを予測する代わりに、今見ているwordと次のwordが同じentity mentionに属するかどうかを、元文章に含まれる系列情報から予測する。
+
+  * 各隣接wordごとの予測を全て考慮し、最もありうる系列を予測tagとして付与する。
 
     ![model](./img/00102.png)
 
