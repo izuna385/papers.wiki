@@ -9,9 +9,9 @@ submitted NAACL2018
 * NER
 
 ## Research Question
-* Noisy text下でimage がNERの特徴量として用いることが可能か。
+* Noisy text下でimage がNERの特徴量として用いることが可能かを検証したい。
 
-* どのmodalityも使いたいが、entityの特定に最も有効なmodalは、データによって異なる。
+* どのmodalityも使いたいが、entityの特定に最も有効なmodalは、データによって異なる。これにどう対応するか。
 
 ## Approach
 * inputにchar,image,contextを持つデータセットの構築
