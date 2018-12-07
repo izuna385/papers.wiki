@@ -10,12 +10,11 @@ submitted EMNLP2018
 
 ## Research Question
 
-* text のみで構成したembedding空間と、KBから構成したembedding空間は、一般にはその空間で閉じている。
-２つの空間にするノードを結ぶ良い写像を、どのように構成するか。
+* textのみで構成されたembedding空間と、KBのグラフ構造を元に構成したKB-embedding空間があり、2つの空間から良いrepresentationを持つ named entity + normal word空間を構成したい。
 
-  * textもKBもグラフ構造を持つので、どちらも手法を固定して空間を構成することは可能である。
+  * 正解linkから写像を構成する方法が良いrepresentationを与えるとは限らない。
 
-  * 特にdomain特化なKBを用いる場合を考えれば、２つの空間は一般に別物だと考えられる。
+  * 例えば、KBがdomain特化な場合、representationもドメイン特化であり、上記の方法で良いentity + normal word representation は獲得できない。
 
 * Multi sense wordの曖昧性解消を、従来は単独タスクとして解いていた。
 これを、entity linkingの部分タスクとして 同時に解けないか。

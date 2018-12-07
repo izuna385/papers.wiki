@@ -6,6 +6,7 @@ submitted 2018/09
 [code](https://linklink)
 
 ## Task
+
 * The simpler, the better.
 
 ## Research Question
@@ -16,6 +17,7 @@ submitted 2018/09
 
 
 ## Approach  
+
 * RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
 
 * Model
