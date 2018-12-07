@@ -20,7 +20,14 @@ see [Medication and Adverse Event Extraction from Noisy Text](https://aclantholo
 
 * **Crosswikis** : a dictionary computed from a Google crawl of the web that stores the frequency with which a mention links to a particular entity. see [here](./Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context)
 
+* **SNOMED-CT** is a medical knowledge base of 327,000 concepts. For example of use, see [Mapping Text to Knowledge Graph Entities using Multi-Sense LSTMs](https://aclanthology.coli.uni-saarland.de/papers/D18-1221/d18-1221)
+
+* **reversed WordNet task** 's goal is to associate a multi-word definition to the correct lemma. For example of use, see [Mapping Text to Knowledge Graph Entities using Multi-Sense LSTMs](https://aclanthology.coli.uni-saarland.de/papers/D18-1221/d18-1221)
+
 # Entity typing
 * *WIKI* and *ONTONOTES* are well-establised and widely-used entity-typing dataset.
 
 ![table](img/00107.png)
+
+# Text classification
+* **Cora** dataset is for document classification. For example of use, see [Mapping Text to Knowledge Graph Entities using Multi-Sense LSTMs](https://aclanthology.coli.uni-saarland.de/papers/D18-1221/d18-1221)
