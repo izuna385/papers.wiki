@@ -19,3 +19,8 @@ see [Medication and Adverse Event Extraction from Noisy Text](https://aclantholo
 # Knowledge base/graph
 
 * **Crosswikis** : a dictionary computed from a Google crawl of the web that stores the frequency with which a mention links to a particular entity. see [here](./Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context)
+
+# Entity typing
+* *WIKI* and *ONTONOTES* are well-establised and widely-used entity-typing dataset.
+
+![table](img/00107.png)
