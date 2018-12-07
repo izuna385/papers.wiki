@@ -29,7 +29,7 @@ submitted EMNLP2018
 
 * 次に、対象documentに含まれるnormal wordと、拡張KB空間に新しく張られたnormal wordをアンカーとして写像を学習する。
 
-* 多義語を含むコンテキストと、対象entity間のロスが最も小さくなるような意味を、多義語に与える。
+* 対象entity のdescriptionに多義語が含まれていれば、多義語の各senseのうち、最も対象entityの意味を表すのにふさわしい(= entity vectorとdescription vector間のロスが最も小さくなるような)senseにattentionを掛ける。
 
 ## memo
 
