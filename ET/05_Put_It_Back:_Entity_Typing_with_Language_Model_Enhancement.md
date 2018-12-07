@@ -12,7 +12,8 @@ submitted EMNLP2018
 * unsupervised entity typing
 
 * 既存のモデルではラベルが対象entityに対するラベルとしか扱われていない。
-  * 具体例:typingが */person/actor* であることと */foo/bar* であることに、ラベルが異なる以外に本質的な違いが無い。
+
+  * 具体例:typingが */person/actor* であることと */foo/bar* であることに、ラベルが異なる以外の本質的な違いが無い。
 
 
 ## Approach  
@@ -21,6 +22,7 @@ submitted EMNLP2018
   言い換えれば、言語モデルによって、entityをtypingに置き換えた時、言語モデルの出す確率が最も高いtypingをunsupervisedに付与する。
 
 * Model
+
 ![model](img/00106.png)
 
 written 2018-12-07
