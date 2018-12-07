@@ -3,3 +3,5 @@
 
 
 [Effective Use of Context in Noisy Entity Linking(EMNLP 2018)](./03_Effective_Use_of_Context_in_Noisy_Entity_Linking)
+
+[Mapping Text to Knowledge Graph Entities using Multi-Sense LSTMs](./06_Mapping_Text_to_Knowledge_Graph_Entities_using_Multi-Sense_LSTMs)
