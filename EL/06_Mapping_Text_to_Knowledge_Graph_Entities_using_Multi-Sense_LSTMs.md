@@ -26,7 +26,7 @@ submitted EMNLP2018
 
 * KBの各entityが持つdescriptionを新しいノードと見なし、KBをKB+normal word空間へ拡張する。グラフを構成した後、アルゴリズムを用いて各ノードにrepresentationを与える。
 
-  * train時、対象documentに存在するnormal word 及び拡張KB space内のnoramal wordを射影のアンカーにすることが可能である。
+  * train時、対象documentに存在するnormal word 及び拡張KB space内のnoramal wordを射影のアンカーにすることが可能。
 
 
 * 多義語を含むコンテキストと、対象entity間のロスが最も小さくなるような意味を、多義語に与える。
@@ -37,11 +37,8 @@ submitted EMNLP2018
 
 ![disambiguation LSTM](img/00108.png)
 
-* graph構造からgraph representation を構成する方法は数多く存在するが、本論文ではrandom workを採用している。
+* graph構造からgraph representation を構成する方法は数多く存在するが、本論文ではrandom workを採用。
 
 * 'There is a direct analogy between such a set of random walks and a text corpus: each node corre- sponds to a word and the sequence of nodes vis- ited during a random walk is analogous to a sen- tence.'
-
-* グラフの情報をどのように組み込み、それがなぜlinikingをenhanceしているのか？
-
 
 written 2018-12-07
