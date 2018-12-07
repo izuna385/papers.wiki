@@ -12,14 +12,14 @@ submitted EMNLP2018
 
 * textのみで構成されたembedding空間と、KBのグラフ構造を元に構成したKB-embedding空間があり、2つの空間から良いrepresentationを持つ named entity + normal word空間を構成したい。
 
-  * 正解linkから写像を構成する方法が良いrepresentationを与えるとは限らない。
+  * 正解linkから写像を構成する方法が良いentity + normal word representationを与えるとは限らない。
 
-  * 例えば、KBがdomain特化な場合、representationもドメイン特化であり、上記の方法で良いentity + normal word representation は獲得できない。
+  * KBがdomain特化な場合、representationもドメイン特化であり、上記の方法で良いentity + normal word representation は獲得できない。
 
 * Multi sense wordの曖昧性解消を、従来は単独タスクとして解いていた。
 これを、entity linkingの部分タスクとして 同時に解けないか。
 
-    * 元の発想 : entity link が成された時、entity付近の本来はmulti senseを持つwordもまた、disambiguateされているはずである。
+    * 元の発想 : entity link が成された時、entity付近のmulti sense wordもまた、disambiguateされているはずである。
 
 ## Approach  
 
