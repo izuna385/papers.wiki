@@ -6,15 +6,17 @@ submitted EMNLP2018
 [code](https://github.com/cambridgeltl/SIPHS)
 
 ## Task
-* Entity linking
+* Representation Learning
 
 ## Research Question
 
-* textのみで構成されたembedding空間と、KBのグラフ構造を元に構成したKB-embedding空間があり、2つの空間から良いrepresentationを持つ named entity + normal word空間を構成したい。
+* KBから構成されたentity representation spaceと、対象entity及びnormal wordを含むtext から構成された text representation spaceとが存在する。
 
-  * 正解linkから写像を構成する方法が良いentity + normal word representationを与えるとは限らない。
+  この二者間を統一する写像および、entity/normal wordの混合representationを獲得したい。
 
-  * KBがdomain特化な場合、representationもドメイン特化であり、上記の方法で良いentity + normal word representation は獲得できない。
+  * KBがdomain特化な場合、KBのみから構成したrepresentationもまたドメイン特化である.
+
+    この状態のまま、正解entity linkのみから写像を学習した場合、normal wordがKB representation spaceのちぐはぐな位置に飛ばされる。
 
 * Multi sense wordの曖昧性解消を、従来は単独タスクとして解いていた。
 これを、entity linkingの部分タスクとして 同時に解けないか。
@@ -25,7 +27,7 @@ submitted EMNLP2018
 
 * KBの各entityが持つdescriptionを新しいノードと見なし、KBをKB+normal word空間へ拡張する。グラフを構成した後、アルゴリズムを用いて各ノードにrepresentationを与える。
 
-  * train時、対象documentに存在するnormal word 及び拡張KB space内のnoramal wordを射影のアンカーにすることが可能。
+* 次に、たいｓ
 
 
 * 多義語を含むコンテキストと、対象entity間のロスが最も小さくなるような意味を、多義語に与える。
