@@ -17,8 +17,8 @@ submitted EMNLP2018
 
   * 特にdomain特化なKBを用いる場合を考えれば、２つの空間は一般に別物だと考えられる。
 
-  * Multi sense wordの曖昧性解消を、従来は単独タスクとして解いていた。
-  これを、entity linkingの部分タスクとして **同時に** 解けないか？
+* Multi sense wordの曖昧性解消を、従来は単独タスクとして解いていた。
+これを、entity linkingの部分タスクとして 同時に解けないか。
 
     * 元の発想 : entity link が成された時、entity付近の本来はmulti senseを持つwordもまた、disambiguateされているはずである。
 
@@ -28,11 +28,12 @@ submitted EMNLP2018
 
   * train時、対象documentに存在するnormal word 及び拡張KB space内のnoramal wordを射影のアンカーにすることが可能である。
 
+
 * 多義語を含むコンテキストと、対象entity間のロスが最も小さくなるような意味を、多義語に与える。
 
 ## memo
 
-* disambiguation layer を加えたLSTMを採用している。
+* disambiguation layer を加えたLSTM。
 
 ![disambiguation LSTM](img/00108.png)
 
