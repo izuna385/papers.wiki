@@ -4,4 +4,6 @@ Welcome to the papers wiki!
 
 [Entity linking](EL/EL)
 
+[Entity typing](ET/ET)
+
 [Dataset](dataset/Dataset)
