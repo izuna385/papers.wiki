@@ -17,9 +17,9 @@ submitted EMNLP2018
 
 
 ## Approach  
-* typingの持つ意味が、その文章にとって最も自然であるようなtypingを選択する。
+* entityをtypingに置き換えた時、言語モデルの出す確率が最も高いtypingをunsupervisedに付与する。
 
-  言い換えれば、言語モデルによって、entityをtypingに置き換えた時、言語モデルの出す確率が最も高いtypingをunsupervisedに付与する。
+## memo
 
 * Model
 
