@@ -25,10 +25,9 @@ submitted EMNLP2018
 
 ## Approach  
 
-* KBの各entityが持つdescriptionを新しいノードと見なし、KBをKB+normal word空間へ拡張する。グラフを構成した後、アルゴリズムを用いて各ノードにrepresentationを与える。
+* KBの各entityが持つdescriptionに含まれるnormal wordを新しいノードと見なし、KBをKB+normal word空間へ拡張する。グラフを構成した後、アルゴリズムを用いて各ノードにrepresentationを与える。
 
-* 次に、たいｓ
-
+* 次に、対象documentに含まれるnormal wordと、拡張KB空間に新しく張られたnormal wordをアンカーとして写像を学習する。
 
 * 多義語を含むコンテキストと、対象entity間のロスが最も小さくなるような意味を、多義語に与える。
 
