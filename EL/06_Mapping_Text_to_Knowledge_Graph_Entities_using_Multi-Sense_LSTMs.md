@@ -21,7 +21,7 @@ submitted EMNLP2018
 * Multi sense wordの曖昧性解消を、従来は単独タスクとして解いていた。
 これを、entity linkingの部分タスクとして 同時に解けないか。
 
-    * 元の発想 : entity link が成された時、entity付近のmulti sense wordもまた、disambiguateされているはずである。
+    * 発想 : entity link が成された時、entity付近のmulti sense wordもまた、disambiguateされているはずである。
 
 ## Approach  
 
@@ -30,6 +30,7 @@ submitted EMNLP2018
 * 次に、対象documentに含まれるnormal wordと、拡張KB空間に新しく張られたnormal wordをアンカーとして写像を学習する。
 
 * 対象entity のdescriptionに多義語が含まれていれば、多義語の各senseのうち、最も対象entityの意味を表すのにふさわしい(= entity vectorとdescription vector間のロスが最も小さくなるような)senseにattentionを掛ける。
+
 
 ## memo
 
