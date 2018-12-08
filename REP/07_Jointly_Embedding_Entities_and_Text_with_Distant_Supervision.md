@@ -19,7 +19,7 @@ submitted ACL2018
 
 ## Approach  
 
-* surface formを参照して、巨大コーパスでrepresentationを学習する。
+* surface formを参照ながら、巨大コーパスでrepresentationを学習する。
 
 ## memo
 * 獲得したrepresentationの評価をMSH-WSD datasetで評価している。

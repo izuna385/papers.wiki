@@ -6,4 +6,6 @@ Welcome to the papers wiki!
 
 [Entity typing](ET/ET)
 
+[Representation](REP/REP)
+
 [Dataset](dataset/Dataset)
