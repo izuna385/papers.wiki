@@ -1,3 +1,5 @@
+## writing
+
 [Neural Collective Entity linking](http://www.aclweb.org/anthology/C18-1057)
 
 submitted ACL2018
@@ -47,5 +49,5 @@ submitted ACL2018
 ![model](img/00109.png)
 
 ## next to read
- Cao et al., 2017:for joint embedding of word and entities
+ Cao et al., 2017 Bridge text and knowledge by learning multi-prototype entity mention embedding : for joint embedding of word and entities
 written 2018-12-02
