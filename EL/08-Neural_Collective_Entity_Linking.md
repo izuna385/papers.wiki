@@ -42,9 +42,10 @@ submitted ACL2018
 
 * (C)の対処法として [Gupta et al., 2017](./01_Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context.md) では、wikipedia内の互いの参照関係を正解linkに用いているが、大量のnoisy linkも教師データとして用いてしまっている。
 
+* model
 
+![model](img/00109.png)
 
-
-![model](img/00100.png)
-
+## next to read
+ Cao et al., 2017:for joint embedding of word and entities
 written 2018-12-02
