@@ -5,3 +5,14 @@
 
 * **Entity linking** は主に文章上のentityをcontrolled vocabulaly下にあるword(例えば、Knowledge baseのentity)と結びつけること。
 **Link Prediction** はグラフ構造内で、新しいnodeを予測すること。
+
+#Highlight colors
+* 既存のモデルのダメ出し:red
+
+* 自分のモデルのウリ:blue
+
+* Question:Orange
+
+* 導入アプローチ:Purple
+
+* その他Highlight:Yellow

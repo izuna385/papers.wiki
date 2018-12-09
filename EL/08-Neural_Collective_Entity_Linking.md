@@ -14,17 +14,36 @@ submitted ACL2018
 
 * 要点を簡潔に
 
-
 ## Approach  
 
 * RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
 
 ## memo
-* graph構造を前面にプッシュした論文は、ACLでは珍しい。
 
-  * graph構造を活かして良いrepresentaitonを得る論文は他にない？ACL以外にも見る必要がある。
+* 既存のELモデルを最もよく整理している。
 
-* Model
+  * entity付近のlocal contextを活かした　**local model** 及び、対象document内の全てのentityが、topically coherentであるという前提を置く **global model** に大別し、本論文の立ち位置はglobal model としている。
+
+  * Yamada et al(2016) のモデルはlocal model。
+
+* **global model** では、上記の前提のもとで、対象1document下でentity graphを構築する。この時、検出されたentityはnodeであり、edgeはrelationに相当する。
+
+* 既存のEL global modelの問題点をまとめると、
+
+  * 1 document内でgraphを構築するには、entity が少なすぎる。(data sparsity) (A)
+
+  * 対象1 documentにentityが数100単位で含まれている場合のcomputational cost (B)
+
+  * 少ない正解entity link annotationデータの存在を前提にしている点。 (C)
+
+* (A)を克服するためにNN modelが台頭してきたが、既存のEL modelはlocal featureのみか、word/entity embeddingのみしかfeatureとして取り出していない。
+
+* (B)を克服するための、例えばranking baseによるapproximate optimization はback propagateできない。
+
+* (C)の対処法として [Gupta et al., 2017](./01_Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context.md) では、wikipedia内の互いの参照関係を正解linkに用いているが、大量のnoisy linkも教師データとして用いてしまっている。
+
+
+
 
 ![model](img/00100.png)
 

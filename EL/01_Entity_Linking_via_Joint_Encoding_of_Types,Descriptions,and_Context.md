@@ -27,6 +27,9 @@ submitted at EMNLP2017
 
 ### memo
 
+* 2018-12-09 追記
+  [Cao et al,.](08-Neural_Collective_Entity_Linking)らによれば、大量のwikipedia内正解link mention(Cao らはこれをhyperlinkと読んでいる)を用いることは、無視できない量のnoisy linkを正解train dataとして扱っていることになる、と指摘している。
+  
 
 * (A)に対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
 
@@ -59,5 +62,6 @@ submitted at EMNLP2017
   * train時は、mention vector が正しく属するentity を予測できるようなLoss関数を設定し、context encoderとtyping entity を同時に学習させる。
 
   * descriptionとtypingが両方存在する場合、それぞれを各encoderに通して得られたembeddingのsimilarityが高くなるように（つまり、対応する各Loss fnctionを最適化するように）encoderをアップデートする。
+
 
 written 2018-12-02
