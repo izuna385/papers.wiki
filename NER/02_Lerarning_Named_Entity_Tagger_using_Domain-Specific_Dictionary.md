@@ -20,7 +20,7 @@ submitted 2018/09
 
   * 辞書上では同一wordでも、複数のtypingを持つwordが存在する。
     * Fig.1 *indometacin* には {*Disease*,*Chemical*}の2typingが辞書内では存在する。
-     
+
   上記の問題を対して、新しい予測schemeを提案したい。
 
 
@@ -31,7 +31,7 @@ submitted 2018/09
   * 各隣接wordごとの予測を全て考慮し、最もありうる系列を予測tagとして付与する。
 
   * 辞書上で複数typingを持つ可能性が存在するentityに関しては、その全てを上記の予測系列に含める。
-    * 例えば、Fig.1 内の{}
+    * *indometacin* の例では、{B,I,E,S}×{*Disease*,*Chemical*} の8通りを予測時に考慮する。
 
 
 ## memo
