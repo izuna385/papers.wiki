@@ -7,7 +7,7 @@ submitted at EMNLP2017
 
 
 ## Task
-* task はentity linking
+* entity linking
 
 ## Research Question
 
@@ -17,11 +17,15 @@ submitted at EMNLP2017
 
 各情報を全て考慮したembeddingを出力するモデルの提案。
 
-* train時に各要素(local/global context, entity type/description)のencoderを作る。
+* train時に以下の要素に対応するencoderを学習させる。
+  * local context
+  * global context
+  * entity type
+  * entity description
 
-* 要素欠損のあるKB内のentity については、他の情報から欠損した要素を推論する最適化関数を定義することで、欠損に対応するembeddingを推定する
+* 要素欠損のあるKB内のentity については、他の情報から欠損した要素を推論する最適化関数を定義することで、欠損に対応するembeddingを推定する。
 
-上記の手続きを経て得た各embeddingを統合することで、dense な entity embeddingを獲得する。
+* 欠損ありの場合も含めて、4つのembeddingを獲得し、これを統合することでentity embeddingを獲得する。
 
 ---
 
@@ -29,7 +33,7 @@ submitted at EMNLP2017
 
 * 2018-12-09 追記
   [Cao et al,.](08-Neural_Collective_Entity_Linking)らによれば、大量のwikipedia内正解link mention(Cao らはこれをhyperlinkと読んでいる)を用いることは、無視できない量のnoisy linkを正解train dataとして扱っていることになる、と指摘している。
-  
+
 
 * (A)に対するアプローチ: Entityがmentionされているlocal/Document context,entityのdescription,KB内のentity typing **のencoderを** jointlyに学習させる。（encoderを学習させれば、新entity 正解データが現れるたびにまたモデルをre-trainする必要がない。）
 

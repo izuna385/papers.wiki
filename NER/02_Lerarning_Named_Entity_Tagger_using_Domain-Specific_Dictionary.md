@@ -18,6 +18,9 @@ submitted 2018/09
 
   * 辞書matchしたが、正解とは異なるtaggingを隣接entityに振ってしまった場合に、それを不正解扱いにしてしまう。
 
+  * 辞書上では同一wordでも、複数のtypingを持つwordが存在する。
+    * Fig.1 *indometacin* には {*Disease*,*Chemical*}の2typingが辞書内では存在する。
+     
   上記の問題を対して、新しい予測schemeを提案したい。
 
 
@@ -26,6 +29,9 @@ submitted 2018/09
   * 一つのwordごとにタグを予測する代わりに、今見ているwordと次のwordが同じentity mentionに属するかどうかを、元文章に含まれる系列情報から予測する。
 
   * 各隣接wordごとの予測を全て考慮し、最もありうる系列を予測tagとして付与する。
+
+  * 辞書上で複数typingを持つ可能性が存在するentityに関しては、その全てを上記の予測系列に含める。
+    * 例えば、Fig.1 内の{}
 
 
 ## memo

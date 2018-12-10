@@ -23,8 +23,9 @@ submitted 2018/09
 
 ## memo
 
+* Neural Collective Entity linkingでモデルの一部が採用されている。
+
 * Model
 
-![model](img/00100.png)
 
 written 2018-12-02

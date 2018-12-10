@@ -12,13 +12,22 @@ Entity linking
 
 ## Research Question
 
-* 既存のNoisy-text NEDが人間にとって自明な例の認識に失敗している原因が知りたい。
+* 既存のNoisy-text Entity Linkingが、周辺にキーとなるwordを含んでいるにも関わらず認識に失敗してしまう例が存在する。
+
+  * Noisy textの一例として、twitterなどのSNS上のテキストが存在する。
+
+  * "Great, *Independence day* !!! Best **movies** ..." における *Independence day* は独立記念日ではなく、映画である。
 
 ## Approach
 
-* SoTAのモデルでattentionがどこに掛かっているかの分析。
+* Attentionを掛ける前提には、対象entityが既にある程度、識別したいtypingに近い情報を持っていることを前提としている点についての指摘。
 
-* character-CNNをwordにconcatした/しない　でそれぞれ実験。
+  * "The in- digenous **people** of Dharan are *Limbu*, ..."
+
+    *Limbu* = {*Limbu People, Limbu Language, and Limbu Alphabet*} から *Limbu People* を拾うためには、**people** にattentionを掛けたい。
+    しかし、*Limbu* は 識別時点で **people** もしくはそれに近い情報を持っておらず、attentionを適切に掛けることに氏「「愛する。
+
+* character-CNNありの実験によって、character attentionが対象entityを特定するキーワード周りの、関連性の少ないwordにも分散してしまっている点を指摘。
 
 ---
 
