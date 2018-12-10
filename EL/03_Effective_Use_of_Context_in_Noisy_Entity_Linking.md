@@ -25,7 +25,7 @@ Entity linking
   * "The in- digenous **people** of Dharan are *Limbu*, ..."
 
     *Limbu* = {*Limbu People, Limbu Language, and Limbu Alphabet*} から *Limbu People* を拾うためには、**people** にattentionを掛けたい。
-    しかし、*Limbu* は 識別時点で **people** もしくはそれに近い情報を持っておらず、attentionを適切に掛けることに氏「「愛する。
+    しかし、*Limbu* は 識別時点で **people** もしくはそれに近い情報を持っておらず、結果として適切なattentionに失敗する。
 
 * character-CNNありの実験によって、character attentionが対象entityを特定するキーワード周りの、関連性の少ないwordにも分散してしまっている点を指摘。
 
