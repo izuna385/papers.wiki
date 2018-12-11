@@ -1,6 +1,17 @@
 # Dataset pages
 * If could, note for what purpose dataset was created
 
+# Entity linking
+* **CoNLL-YAGO**  (Hoffart et al., 2011): the CoNLL 2003 shared task including testa of 4791 mentions in 216 documents, and testb of 4485 mentions in 213 documents.
+
+* **TAC2010**  (Ji et al., 2010): constructed for the Text Analysis Conference that comprises 676 mentions in 352 documents for testin]g.
+
+* **ACE2004**  (Ratinov et al., 2011): a subset of ACE2004 co-reference documents including 248 mentions in 35 documents, which is annotated by Amazon Mechanical Turk.
+
+* **AQUAINT**  (Milne and Witten, 2008): 50 news articles including 699 mentions from three different news agencies.
+
+* **WW**  (Guo and Barbosa, 2017): a new benchmark with balanced prior distributions of mentions, leading to a hard case of disambiguation. It has 6374 mentions in 310 documents automatically extracted from Wikipedia.
+
 # NER.
 * **BC5DR** is from the most recent BioCreative V Chemical and Disease Mention Recognition task. It has 1,500 articles containing 15,935 Chemical and 12,852 Disease mentions.
 

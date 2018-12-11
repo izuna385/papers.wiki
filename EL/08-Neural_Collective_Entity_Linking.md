@@ -11,10 +11,7 @@ submitted ACL2018
 * Entity Linking
 
 ## Research Question
-
-* グラフ構造を
-
-* 要点を簡潔に
+* 一番根源にあるRQを書く。
 
 ## Approach  
 
