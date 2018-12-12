@@ -10,7 +10,7 @@ submitted EMNLP2018
 
 ## Research Question
 
-* domain specifcなKBから、Entity linkingに必要なnormal word+entity word representation spaceを獲得したい。
+* KBから、Entity linkingに必要なnormal word+entity word representation spaceを獲得したい。
 
 * Multi sense wordの曖昧性解消を、entity linkingの部分タスクとして 同時に解けないか。
 
@@ -20,7 +20,9 @@ submitted EMNLP2018
 
 * KBの各entityとdescriptionからrepresentation spaceを構築する。
 
-* 多義語に対してmulti sense LSTMを用意し、entity linking時に、コンテクストに最も見合うsenseにattentionを掛ける。
+* 多義語に対してmulti sense LSTMを用意し、entity linking時コンテクストに最も見合うsenseにattentionを掛ける。
+
+---
 
 ## memo
 
