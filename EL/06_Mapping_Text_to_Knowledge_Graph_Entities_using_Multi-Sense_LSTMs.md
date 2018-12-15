@@ -19,9 +19,12 @@ submitted EMNLP2018
 
 * entity description 内のwordを新しいノードと見なして、KGを拡張する。
 
+
+---
+
 ## memo
 
-* Multi sense wordの曖昧性解消を、entity linkingの部分タスクとして 同時に解けないか。
+* Multi sense wordの曖昧性解消を部分タスクとして 同時に解いている。
 
     * 発想 : entity link が成された時、entity付近のmulti sense wordもまた、disambiguateされているはずである。
 
@@ -42,3 +45,4 @@ submitted EMNLP2018
 * 'There is a direct analogy between such a set of random walks and a text corpus: each node corre- sponds to a word and the sequence of nodes vis- ited during a random walk is analogous to a sen- tence.'
 
 written 2018-12-07
+fix 2018-12-15
