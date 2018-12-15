@@ -10,7 +10,7 @@ submitted EMNLP2018
 
   * 具体例:"Can't sleep, too tired to think straight" は medical KB 内の" *Insomnia* " に射影される。
 
-  * Taskによって獲得されたrepresentationは、Question Answering や Link prediction 等の別のTaskへ応用されうる。
+  * Taskによって獲得されたrepresentationは、Question Answering や Link prediction 等の別Taskへ応用されうる。
 
 ## Research Question
 
