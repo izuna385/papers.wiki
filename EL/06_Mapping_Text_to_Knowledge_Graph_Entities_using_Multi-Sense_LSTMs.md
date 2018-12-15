@@ -10,6 +10,8 @@ submitted EMNLP2018
 
   * 具体例:"Can't sleep, too tired to think straight" は medical KB 内の" *Insomnia* " に射影される。
 
+  * Taskによって獲得されたrepresentationは、Question Answering や Link prediction 等の別のTaskへ応用されうる。
+
 ## Research Question
 
 * knowledge graph内のentityは、各entity間のrelation(edge)がそのentityを特徴づける。一方で、テキストもまた、共起するword との関係性によって注目するwordが特徴づけられる。この、「特徴づけ」が似ていることを活かして、text をknowledge graphに埋め込むことは可能か。
@@ -18,7 +20,7 @@ submitted EMNLP2018
 
 ## Approach  
 
-* entity description 内のwordを新しいノードと見なして、KGを拡張する。
+* entity description 内のwordを新しいノードと見なして、Knowledge Graphを拡張する。
 
 
 ---
