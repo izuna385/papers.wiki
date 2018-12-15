@@ -6,25 +6,24 @@ submitted EMNLP2018
 [code](https://github.com/cambridgeltl/SIPHS)
 
 ## Task
-* Entity linking
+* Text-to-entity mapping
+  * 具体例:"Can't sleep, too tired to think straight" は medical KB 内の" *Insomnia* " に射影される。
 
 ## Research Question
 
-* KBから、Entity linkingに必要なnormal word+entity word representation spaceを獲得したい。
+* knowledge graph内のentityは、各entity間のrelation(edge)がそのentityを特徴づける。一方で、テキストもまた、共起するword との関係性によって注目するwordが特徴づけられる。この、「特徴づけ」が似ていることを活かして、text をknowledge graphに埋め込むことは可能か。
+
+  * knowledge Graph内の　edge、即ち他entityとのrelation のみによってentityがrepresentationを得ることが出来たとしても、このrepresentation をテキストにgroundingする手がかりが存在しない。
+
+## Approach  
+
+* entity description 内のwordを新しいノードと見なして、KGを拡張する。
+
+## memo
 
 * Multi sense wordの曖昧性解消を、entity linkingの部分タスクとして 同時に解けないか。
 
     * 発想 : entity link が成された時、entity付近のmulti sense wordもまた、disambiguateされているはずである。
-
-## Approach  
-
-* KBの各entityとdescriptionからrepresentation spaceを構築する。
-
-* 多義語に対してmulti sense LSTMを用意し、entity linking時コンテクストに最も見合うsenseにattentionを掛ける。
-
----
-
-## memo
 
 * technical approach
 
