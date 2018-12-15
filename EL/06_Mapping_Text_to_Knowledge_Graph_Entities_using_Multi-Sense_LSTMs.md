@@ -7,6 +7,7 @@ submitted EMNLP2018
 
 ## Task
 * Text-to-entity mapping
+
   * 具体例:"Can't sleep, too tired to think straight" は medical KB 内の" *Insomnia* " に射影される。
 
 ## Research Question
