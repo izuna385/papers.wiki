@@ -27,9 +27,11 @@ submitted ACL2018
 
 ## Research Question
 
-* Text summarizationやEntity Typingで出来ないことは、以下の二点に集約される。
+* Entity TypingとText Summarizationで出来ないことは、以下の二点に集約される。
 
-  * Entity typingでは、given vocabulary下でラベリングを行なう。しかし、具体例に挙げたように、Entity typing のタスクとしては正解でも、現実に対応していないことがある。そうではなく、entityに対してより詳細なdescriptionを open vocabulary 下で与えたい。
+  * Entity typingでは、given vocabulary下でラベリングを行なう。しかし、具体例に挙げたように、Entity typing のタスクとしては正解でも、現実に対応していないことがある。
+
+  そうではなく、entityに対してより詳細なdescriptionを open vocabulary 下で与えたい。
 
   * 上記の問題に対処する方法として、Entityに関するdescriptionを集め、summarizationを行なうというのが考えられる。しかし、summarizationでは、
 
@@ -37,12 +39,12 @@ submitted ACL2018
 
     * Entityを最もよく特徴づけているはずの、**relation** がinputに存在しない。
 
+    * 大量のdescriptionの存在を前提とし、新しいentityに対応できない。
+
 
 ## Approach
 
-* Entity同士のrelationである **triplet（subject,predicate,object）** から、short description を出力に取るDynamic Memory Moduleを作る。
-
-  * descriptionは、*distinct attribute* を捉えていなければならない。
+* Entity同士のrelationである **triplet（subject,predicate,object）** の集合をinputに取り、short description を出力するDynamic Memory Moduleを作る。
 
 ## memo
 
