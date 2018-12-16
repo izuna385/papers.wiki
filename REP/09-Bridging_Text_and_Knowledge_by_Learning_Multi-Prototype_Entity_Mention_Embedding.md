@@ -28,7 +28,7 @@ submitted 2018/09
 
 * model
 
-![model](img/00110.png) 
+![model](img/00110.png)
 
 * いまいちrepresentation learningがしたいのか、WSDしたいのか、ELしたいのかが分からない。
 
