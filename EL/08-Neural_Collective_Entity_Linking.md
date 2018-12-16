@@ -11,13 +11,38 @@ submitted ACL2018
 * Entity Linking
 
 ## Research Question
-* 一番根源にあるRQを書く。
+
+* 既存の *global model* を用いたELが持つ計算コストを、End-to−End train構造を壊さないまま減らすには？
+
+  * *global model* とは、注目するdocument内の全てのentityがtopically coherentであることを前提に置く。
+
+  * coherence判定にKnowledge Graphを用いたい。しかし、以下の手続きを全ての候補に対して行なう場合の、計算コストが問題と成る。
+
+    * 注目する1 documentに対して、候補と成る1つのentity setを考える。
+
+    * このentity setに対してKnowledge Graph 上でsub graph を構成し、このsubgraphからtopical coherenceを判定する。
+
+    * 1 document 内に大量のentityが存在した場合、entity setだけでも候補は膨大となる。全てのentity setに対して毎回subgraphを構成し、coherenceを判定する際の計算コストが問題と成る。
+
+  * ranking問題に落とし込んだ場合、計算コストは解消するが、End-to-Endでtrain出来なくなる。
 
 ## Approach  
 
-* RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
+* 1 entityの周辺のみがtopically coherentと成るように、注目entityの周辺entityのみを考慮し、topically coherentかどうかを判定する。
+
+  * 発想は、畳み込みにおけるウインドウのスライディングと似ている。
+
+    ウインドウを文書内でスライドさせていくことで、注目ドキュメント内全体でもtopically coherentに成る。
 
 ## memo
+
+* *global model*　がグラフを用いたcoherence 判定を行なう場合、踏むELの具体的な手続き
+
+  * 注目する文書に複数entityが存在する場合、各1-entityに候補正解linkが存在する・
+
+  * 各entityの正解link候補から、Knowledge Graph上でsubgraphを構成する。このsubgraphからcoherenceを判定する。
+
+* *Collective* の意味は？
 
 * 既存のELモデルを最もよく整理している。
 
@@ -25,21 +50,21 @@ submitted ACL2018
 
   * Yamada et al(2016) のモデルはlocal model。
 
-* **global model** では、上記の前提のもとで、対象1document下でentity graphを構築する。この時、検出されたentityはnodeであり、edgeはrelationに相当する。
+  * 既存の *global model*(後述) を用いたEntity linkingは、以下の3点を課題に持つ。
 
-* 既存のEL global modelの問題点をまとめると、
+    * Knowledge Graph上で他entityとのlinkを殆ど持たないentityは、KGのstructureからELに使えるfeatureを引き出せない。
 
-  * 1 document内でgraphを構築するには、entity が少なすぎる。(data sparsity) (A)
+      * → NNを用いたモデルであっても、word embeddingのみを用いており、Graph structureの特徴を活かしていない。
 
-  * 対象1 documentにentityが数100単位で含まれている場合のcomputational cost (B)
+    * global modelが置く前提下での、EL対象となる1documentに大量のentityが存在する時の計算コスト
 
-  * 少ない正解entity link annotationデータの存在を前提にしている点。 (C)
+      * → Ranking形式で候補をある程度絞る手法により、計算コストは解消される。しかし、Back propagationが出来なくなる。
 
-* (A)を克服するためにNN modelが台頭してきたが、既存のEL modelはlocal featureのみか、word/entity embeddingのみしかfeatureとして取り出していない。
+    * 正解entity link annotation data の存在を前提としている。
 
-* (B)を克服するための、例えばranking baseによるapproximate optimization はback propagateできない。
+      * → Wikipedia の Hyperlink annotationは疑似正解データ足りうるが、多くのnoisyなlink annotationを含む。
 
-* (C)の対処法として [Gupta et al., 2017](./01_Entity_Linking_via_Joint_Encoding_of_Types,Descriptions,and_Context.md) では、wikipedia内の互いの参照関係を正解linkに用いているが、大量のnoisy linkも教師データとして用いてしまっている。
+   これらを同時に解決したい。
 
 * model
 
