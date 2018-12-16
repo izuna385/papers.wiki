@@ -44,7 +44,7 @@ submitted ACL2018
 
   * train時、(A)に対応するattention機構に、以下の発想を反映させている。
 
-    * how much information from a particular fact is used by the previous mem- ory state?
+    * how much information from a particular fact is used by the previous memory state?
 
     * how much information of a particular fact is invoked in the current context of the output sequence?
 
