@@ -43,4 +43,6 @@ submitted ACL2018
 
 ## next to read
  Cao et al., 2017 Bridge text and knowledge by learning multi-prototype entity mention embedding : for joint embedding of word and entities
+
+ 
 written 2018-12-02
