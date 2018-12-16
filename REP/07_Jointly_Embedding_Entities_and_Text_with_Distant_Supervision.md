@@ -12,14 +12,13 @@ submitted ACL2018
 
 * link annotation正解データ及び、それを用いたrepresentation alignment 無しで entity representationを得る。
 
-  * 既存のモデルは正解link annotationデータを用いたalignmentを用いている。このannotationを用意しないで良いrepresentationを獲得したい。
+  * 既存のモデルは正解link annotationデータを用いたalignmentを用いている。
 
-  * 既存のモデルはgraph structureやKB entity が持つtyping をrepresentation learning に用いているが、textual feature をフルに用いてはいない。
-
+  * graph structureやKB entity が持つtyping をrepresentation learning に用いているが、textual feature をフルに用いてはいない。
 
 ## Approach  
 
-* surface formを参照ながら、巨大コーパスでrepresentationを学習する。
+* surface formを参照しながら、巨大コーパスでrepresentationを学習する。
 
 ## memo
 * 獲得したrepresentationの評価をMSH-WSD datasetで評価している。

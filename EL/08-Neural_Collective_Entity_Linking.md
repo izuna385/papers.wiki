@@ -28,43 +28,14 @@ submitted ACL2018
 
 ## Approach  
 
-* 1 entityの周辺のみがtopically coherentと成るように、注目entityの周辺entityのみを考慮し、topically coherentかどうかを判定する。
+* 1 entityの周辺のみがtopically coherentと成るように、注目entityの周辺entityのみを考慮してtopically coherentかどうかを判定する。
 
   * 発想は、畳み込みにおけるウインドウのスライディングと似ている。
 
-    ウインドウを文書内でスライドさせていくことで、注目ドキュメント内全体でもtopically coherentに成る。
+    ウインドウを文書内でスライドさせていけば、注目ドキュメント全体でもtopically coherent であるはずだ、という発想。
+
 
 ## memo
-
-* *global model*　がグラフを用いたcoherence 判定を行なう場合、踏むELの具体的な手続き
-
-  * 注目する文書に複数entityが存在する場合、各1-entityに候補正解linkが存在する・
-
-  * 各entityの正解link候補から、Knowledge Graph上でsubgraphを構成する。このsubgraphからcoherenceを判定する。
-
-* *Collective* の意味は？
-
-* 既存のELモデルを最もよく整理している。
-
-  * entity付近のlocal contextを活かした　**local model** 及び、対象document内の全てのentityが、topically coherentであるという前提を置く **global model** に大別し、本論文の立ち位置はglobal model としている。
-
-  * Yamada et al(2016) のモデルはlocal model。
-
-  * 既存の *global model*(後述) を用いたEntity linkingは、以下の3点を課題に持つ。
-
-    * Knowledge Graph上で他entityとのlinkを殆ど持たないentityは、KGのstructureからELに使えるfeatureを引き出せない。
-
-      * → NNを用いたモデルであっても、word embeddingのみを用いており、Graph structureの特徴を活かしていない。
-
-    * global modelが置く前提下での、EL対象となる1documentに大量のentityが存在する時の計算コスト
-
-      * → Ranking形式で候補をある程度絞る手法により、計算コストは解消される。しかし、Back propagationが出来なくなる。
-
-    * 正解entity link annotation data の存在を前提としている。
-
-      * → Wikipedia の Hyperlink annotationは疑似正解データ足りうるが、多くのnoisyなlink annotationを含む。
-
-   これらを同時に解決したい。
 
 * model
 
