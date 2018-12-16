@@ -50,7 +50,7 @@ submitted ACL2018
 
 ## memo
 
-* 「Relationこそがentityを特徴づける。」これをそのまま体現するタスクであり、しかし現実への応用可能性もあり感動すら覚える。
+* tripletはどこから出てきた？
 
 
 written 2018-12-16
