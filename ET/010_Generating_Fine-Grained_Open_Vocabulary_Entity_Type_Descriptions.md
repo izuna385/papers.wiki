@@ -15,11 +15,7 @@ submitted ACL2018
 
     * 人物がentityである場合、Knowledge Base内でentity の特徴づけに最も良く用いられるのは、具体的な *nationality* と *occupation* であり、これらは決められた語彙を与えるtypingでは対処できない。
 
-    * この例から分かるように、entity ごとに、そのentityを最も良く説明する語彙は異なる。
-
-    * inputは、**triplet（subject,predicate,object）** である、*fact embeddings* の集合である。
-
-  * 上記の例から、Entityに関連するdescriptionを集め要約するSummarizationとも、固定された語彙下でラベリングを行なうEntity Typing とも異なる新しいタスクであることが分かる。
+    * この例から分かるように、entity ごとに、そのentityを最も良く説明する特徴（ *distinct attribute* ）は異なる。
 
 * Motivating Example(著者らによる。)
 
@@ -35,16 +31,22 @@ submitted ACL2018
 
   * 上記の問題に対処する方法として、Entityに関するdescriptionを集め、summarizationを行なうというのが考えられる。しかし、summarizationでは、
 
-    * 各entityを最もよく表す *distinct attribute* を捉えることが出来ない。
+    * 各entityを最もよく表す *distinct attribute* を捉えることが出来ない。(A)
 
-    * Entityを最もよく特徴づけているはずの、**relation** がinputに存在しない。
+    * Entityを最もよく特徴づけているはずの、**relation** がinputに存在しない。(B)
 
-    * 大量のdescriptionの存在を前提とし、新しいentityに対応できない。
+    * 大量のdescriptionの存在を前提とし、新しいentityに対応できない。(C)
 
 
 ## Approach
 
-* Entity同士のrelationである **triplet（subject,predicate,object）** の集合をinputに取り、short description を出力するDynamic Memory Moduleを作る。
+* Entity同士のrelationである *fact* :**triplet（subject,predicate,object）** の集合をinputに取り、short description を出力するDynamic Memory Moduleを作る。(B,C)
+
+  * train時、(A)に対応するattention機構に、以下の発想を反映させている。
+
+    * how much information from a particular fact is used by the previous mem- ory state?
+
+    * how much information of a particular fact is invoked in the current context of the output sequence?
 
 ## memo
 
