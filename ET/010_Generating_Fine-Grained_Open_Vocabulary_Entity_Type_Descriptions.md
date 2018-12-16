@@ -27,7 +27,7 @@ submitted ACL2018
 
   * Entity typingでは、given vocabulary下でラベリングを行なう。しかし、具体例に挙げたように、Entity typing のタスクとしては正解でも、*distinct attribute* を捉えていないことがある。
 
-  そうではなく、entityに対してより詳細なdescriptionを open vocabulary 下で与えたい。
+    そうではなく、entityに対してより詳細なdescriptionを open vocabulary 下で与えたい。
 
   * 上記の問題に対処する方法として、Entityに関するdescriptionを集め、summarizationを行なうというのが考えられる。しかし、summarizationでは、
 
