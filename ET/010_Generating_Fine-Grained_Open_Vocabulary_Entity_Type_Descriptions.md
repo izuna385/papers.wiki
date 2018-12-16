@@ -13,7 +13,7 @@ submitted ACL2018
 
     * *person* や *human being* というtypingを与えるのは、この例の場合 overly unspecificである。
 
-    * 人物がentityである場合、Knowledge Base内でentity の特徴づけに最も良く用いられるのは、具体的な *nationality* と *occupation* であり、これらは決められた語彙を与えるtypingでは対処できない。
+    * 人物がentityである場合、Knowledge Base内でentity の特徴づけに最も良く用いられるのは、具体的な nationality: *British* と occupation : *Tennis player* であり、これらは決められた語彙を与えるtypingでは対処できない。
 
     * この例から分かるように、entity ごとに、そのentityを最も良く説明する特徴（ *distinct attribute* ）は異なる。
 
