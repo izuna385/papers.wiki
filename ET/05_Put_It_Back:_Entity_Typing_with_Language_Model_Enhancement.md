@@ -15,6 +15,8 @@ submitted EMNLP2018
 
   * 具体例:typingが */person/actor* であることと */foo/bar* であることに、ラベルが異なる以外の本質的な違いが無い。
 
+  > 扱われていないことの、何が問題なのか？
+  * 
 
 ## Approach  
 * entityをtypingに置き換えた時、言語モデルの出す確率が最も高いtypingをunsupervisedに付与する。

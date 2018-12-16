@@ -16,6 +16,8 @@
 
   * In [this paper](./08-Neural_Collective_Entity_Linking), they said that this dataset is a 'hard' case since it has the most mentions with balanced prior probabilities.
 
+* **AIDA** is created by (Hoffart et al., 2011), which includes 1,393 docu- ments and 27,816 mentions referring to Wikipedia entries.For more detai, see [this paper](./09-Bridging_Text_and_Knowledge_by_Learning_Multi-Prototype_Entity_Mention_Embedding)
+
 # NER.
 * **BC5DR** is from the most recent BioCreative V Chemical and Disease Mention Recognition task. It has 1,500 articles containing 15,935 Chemical and 12,852 Disease mentions.
 
