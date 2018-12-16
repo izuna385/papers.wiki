@@ -50,10 +50,7 @@ submitted ACL2018
 
 ## memo
 
-* Relationこそがentityを特徴づける。これをそのまま体現するタスクであり、しかし現実への応用可能性もあり感動すら覚える。
+* 「Relationこそがentityを特徴づける。」これをそのまま体現するタスクであり、しかし現実への応用可能性もあり感動すら覚える。
 
-* Model
-
-![model](img/00100.png)
 
 written 2018-12-16
