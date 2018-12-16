@@ -25,7 +25,7 @@ submitted ACL2018
 
 * Entity TypingとText Summarizationで出来ないことは、以下の二点に集約される。
 
-  * Entity typingでは、given vocabulary下でラベリングを行なう。しかし、具体例に挙げたように、Entity typing のタスクとしては正解でも、現実に対応していないことがある。
+  * Entity typingでは、given vocabulary下でラベリングを行なう。しかし、具体例に挙げたように、Entity typing のタスクとしては正解でも、*distinct attribute* を捉えていないことがある。
 
   そうではなく、entityに対してより詳細なdescriptionを open vocabulary 下で与えたい。
 
