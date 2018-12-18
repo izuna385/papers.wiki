@@ -11,7 +11,7 @@
 
 * 自分のモデルのウリ:blue
 
-* Question:Orange
+* Research Question:Orange
 
 * 導入アプローチ:Purple
 

@@ -7,15 +7,16 @@ submitted 2018/09
 
 ## Task
 
-* The simpler, the better.
+* Entity Linking
 
 ## Research Question
 
-* もし既存の「良くない」モデルを改良した研究であれば、既存の研究では **何が原因で** 良い精度を出していなかったのか
+* 現存するKG内の、他のentityとのrelation(edge)が少ないentityは、Graph内で良いrepresentationを得ることが出来ない。(仮)
 
-* 一番根源にあるRQを書く
+  * 良いrepresentation とは　どんな　representation？
 
-* 要点を簡潔に
+  * 既存のモデル内で、持つedge が少ないentity が良いrepresentationを得られないのはなぜ？
+  
 
 
 ## Approach  
@@ -23,6 +24,10 @@ submitted 2018/09
 * RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
 
 ## memo
+
+* ざっと発想を見るには、*pesudo entity* を用いてKnowledge Graph をdensificationすることにより、他entity と繋がるedge の少ないrare entity をELしやすくしているのではないか、と思える。(2018-12-17)
+
+*
 
 * Model
 
