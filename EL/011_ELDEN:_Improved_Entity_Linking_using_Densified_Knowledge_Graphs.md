@@ -25,16 +25,14 @@ submitted 2018/09
 
 ## Approach  
 
-* 大規模Web Corpusを用いて既存entityとminor entity 間に *pesudo entity* を置く。
+* 既存entityとminor entity 間に 介在entity である *pesudo entity* を置く。介在entityは大規模webコーパスを用いて発見される。。
 
 ## memo
 
-* ざっと発想を見るには、*pesudo entity* を用いてKnowledge Graph をdensificationすることにより、他entity と繋がるedge の少ないrare entity をELしやすくしているのではないか、と思える。(2018-12-17)
-
-*
+* 評価指標について再チェック。
 
 * Model
 
 ![model](img/00100.png)
 *
-written 2018-12-02
+written 2018-12-20
