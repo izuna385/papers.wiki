@@ -26,6 +26,7 @@ submitted EMNLP2018
 ---
 
 ## memo
+* SNOMED_CTをKBとして用いている。
 
 * Multi sense wordの曖昧性解消を部分タスクとして 同時に解いている。
 

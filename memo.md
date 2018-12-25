@@ -9,10 +9,8 @@
 #Highlight colors
 * 既存のモデルのダメ出し:red
 
-* 自分のモデルのウリ:blue
+* 自分のモデルのウリ,導入アプローチ:blue
 
 * Research Question:Orange
 
-* 導入アプローチ:Purple
-
-* その他Highlight:Yellow
+* その他Highlight:Green
