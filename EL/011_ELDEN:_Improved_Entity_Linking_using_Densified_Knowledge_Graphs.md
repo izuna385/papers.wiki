@@ -31,8 +31,4 @@ submitted 2018/09
 
 * 評価指標について再チェック。
 
-* Model
-
-![model](img/00100.png)
-*
 written 2018-12-20

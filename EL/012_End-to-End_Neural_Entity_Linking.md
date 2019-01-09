@@ -1,31 +1,37 @@
-[title](https://linklink)
+[End-to-End Neural Entity Linking](http://aclweb.org/anthology/K18-1050)
 
-submitted 2018/09
+submitted CoNLL 2018
 
-
-[code](https://linklink)
+[code](https://github.com/dalab/end2end_neural_el)
 
 ## Task
 
-* The simpler, the better.
+* NER + EL
+
+  * スパンgivenのELではなく、documentのみ与えられた状態からNER + EL
 
 ## Research Question
 
-* もし既存の「良くない」モデルを改良した研究であれば、既存の研究では **何が原因で** 良い精度を出していなかったのか
+* ありうるmention spanの中で最も gold entity たりうるspanを考えながら、ELタスクを解くことは可能か？即ち、mention detection と ELを、互いの依存性を考慮しつつ同時に解くことは可能か。
 
-* 一番根源にあるRQを書く
+    * 具体例:
 
-* 要点を簡潔に
+      ![Michel Obama example](./img/00113.png)
 
+      * もし文中に *Michelle Obama* が存在するのであれば、*Michelle Obama* と同じentity であるはずの、 *B.Obama's wife* もこのspanで検出することを助けるはずである。
+
+      * 従来のモデルでは、文中の *B.Obama's wife* を *B.Obama* と *wife* として mention detectionしてしまう。
 
 ## Approach  
 
-* RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
+* possibly span を全て考慮し、possibly span 内の、entityと結び付けられうるmention と KB内entityとを比較する。
 
 ## memo
 
-* Model
+* 今回のタスクでは、KBと紐付け可能なmentionのみを対象とする。(*InKB situation*)。KBに存在しない(*out-of-KB*)mentionについては、 *non-linkable* entityとする。
 
-![model](img/00100000.png)
+* *linkable span* をどのように生成するかについては、記載されていない？
 
-written 2018-12-02
+* train時とtest時にそれぞれ何がinputで、何がoutputかを答えられるか？
+
+written 2018-12-27
