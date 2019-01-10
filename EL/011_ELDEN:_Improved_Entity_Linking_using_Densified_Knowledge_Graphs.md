@@ -1,9 +1,9 @@
-[title](https://linklink)
+[ELDEN: Improved Entity Linking using Densified Knowledge Graphs"](http://aclweb.org/anthology/N18-1167)
 
 submitted 2018/09
 
 
-[code](https://linklink)
+[code](https://github.com/priyaradhakrishnan0/ELDEN)
 
 ## Task
 
