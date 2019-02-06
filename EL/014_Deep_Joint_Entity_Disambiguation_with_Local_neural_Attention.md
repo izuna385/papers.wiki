@@ -24,7 +24,7 @@ submitted 2018/09
 
 ## memo
 
-* Model
+* コードがtorchで書かれているので即動かすこと。
 
 ![model](img/001099990.png)
 
