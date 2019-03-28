@@ -44,4 +44,7 @@ Code:None
 
   ![triplet_commonsense](./img/triplet_commonsense.png)
 
+# Another Reading
+[A Crowdsourcing Approach for Annotating Causal Relation Instances in Wikipedia,Inu et al, PACLIC2017](https://aclweb.org/anthology/Y17-1045)
+
 Written at 2019-03-24

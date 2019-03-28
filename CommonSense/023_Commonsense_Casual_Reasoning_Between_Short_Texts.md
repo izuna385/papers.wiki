@@ -32,6 +32,17 @@ submitted AAAI2016
 
   ![CausalStrength](./img/CausalStrength.png)
 
+  * 順序としては
+
+    * キーワードルールベースで、frequencyで得た重み付きグラフから cause, effect の事前確率を定義 (3),(4),(5)式
+
+    * (3),(4),(5)式から得た値で、 あるペア $i_c,j_e$ に対する必要条件スコアCSnec, 十分条件スコアCSsufを定義
+
+    * (6)式により、その $i_c, j_e$ の結びつき強さ *Causal Strength* を計算
+
+
+  $\lambda$ はハイパーパラメータ
+
 ## memo
 
 * *Causality is expressed by natural language texts and can be identified by linguistic patterns known as causal cues (Chang and Choi 2004).*
@@ -40,12 +51,30 @@ submitted AAAI2016
 
 ![CausalCues](./img/CausalCues.png)
 
-* causal cue(上記テーブル)ベースでWebコーパス(10TB)を走査し、有効グラフを作成
+* causal cue(上記テーブル)ベースでWebコーパス(10TB)を走査し、有効グラフ(CausalNet)を作成
 
 ![CausalGraph](./img/CausalGraph.png)
+
+* CausalNetで得た知識をCOPAタスクで評価
+
+  ![COPAeval](./img/COPAeval.png)
+
+* *Causal Strength* が、あるしきい値を境目に、常識かそうでないかの判定を行えているか？→行えている！ Fig5, Fig6 を参照する
+
+
+  ![classifier](./img/ikichi_commonsense_classify.png)
 
 ## links
 [CausalNet repository](https://github.com/cs-zyluo/CausalNet)
 
+## Another Reading
+乾研の論文で、上記の論文を引用しており、Causal Strengthをそのまま同じ定義で用いている。
+
+* [Handling Multiword Expressions in Causality Estimation](https://www.aclweb.org/anthology/W17-6937)
+
+  * 同様に、得られた　Cause-Effect pairについてCOPAタスクで評価している。
+
+## Causal Strength
+[Inuiら](https://www.aclweb.org/anthology/W17-6937) のまとめが簡潔でわかりやすい。  
 
 written 2019-03-24
