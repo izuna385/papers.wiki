@@ -8,4 +8,6 @@ Welcome to the papers wiki!
 
 [Representation](REP/REP)
 
+[CommonSenseAcquistion](CommonSense/CS)
+
 [Dataset](dataset/Dataset)
