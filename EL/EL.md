@@ -8,3 +8,5 @@
 [Neural Collective Entity Linking](./008_Neural_Collective_Entity_Linking)
 
 [ELDEN: Improved Entity Linking using Densified Knowledge Graphs"](./011_ELDEN:_Improved_Entity_Linking_using_Densified_Knowledge_Graphs.md)
+
+[End To End Neural Entity Linking](./012_End-to-End_Neural_Entity_Linking.md)
