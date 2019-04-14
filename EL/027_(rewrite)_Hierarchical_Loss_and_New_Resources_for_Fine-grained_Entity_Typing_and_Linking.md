@@ -248,10 +248,41 @@ submitted ACL2018
 
 * Shimaokaの舞台設定と比較するため、同じアノテーション、評価セットを用いる。
 
-  * train はRenらのW2Mデータセット、評価はLing, Weldらのマニュアルアノテーションデータセット
+  * train はRenらのW2Mデータセット、評価はLing, Weldらのマニュアルアノテーションデータセット(比較実験のために同じにしている。)
 
+  * 階層構造のincorporateによって、出現頻度の少ないtypeも予測可能になると、著者らは述べている。
 
+##### 6.3 Entity-Level Typing in TypeNet
 
+* Entity-typing については 3.1 を見る。
+  
+  → アノテーションはどう行っている？
+
+##### 6.3.1 Results
+
+  * Real + Hierarchiy _ transitive が最も高いことについてへの言及
+
+  * > the complex embeddings being more difficult to optimize and therefore more susceptible to variations in hyperparameters.
+
+  * 最適化の余地がまだ存在する？
+
+  * mentionをcomplex空間に飛ばすときにパラメタを増やしているのが問題なのでは？
+
+##### 6.4 MedMentions Entity Linking with UMLS
+
+###### 6.4.1 Results
+
+  * 推移閉包の実装が難しかったらしく、次の課題として残している。
+
+  * *Normalized metric* では、stringベースでcandidateを生成した後、そのcandidate list の中に候補が存在したものだけを対象にAccuracyの評価を行っている。
+
+  * structure, complex全部コミコミで、tf-idfと比較して6%上昇(Normalized metric)したと述べている。
+
+#### 8 Couclusion
+
+ * Box Embeddings, Poincare embeddings の適用や、candidate generation についての改善余地について述べている。
+
+ 
 ### Next to read
 
 A Three-Way Model for Collective Learning on Multi-Relational Data
