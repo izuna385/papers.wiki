@@ -282,7 +282,6 @@ submitted ACL2018
 
  * Box Embeddings, Poincare embeddings の適用や、candidate generation についての改善余地について述べている。
 
- 
 ### Next to read
 
 A Three-Way Model for Collective Learning on Multi-Relational Data
