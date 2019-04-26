@@ -236,4 +236,34 @@ submitted NAACL2019
 
   > Second, the samples themselves should also have higher label multiplicity.
 
+#### Next to read
+
+* GCNは読まないと分からない。
+
+  > Graph Convolution Network (GCN) (Kipf and Welling, 2016)
+
+* self attentive encoder
+
+  > we then apply a self-attentive en-coder (McCann et al., 2017) on the top to get the final context representation C.
+
+* Mention-context interaction の手法について
+
+  > a stronger interaction be- tween the mention and context with an attention- based matching module, which has shown its ef- fectiveness in recent natural language inference models (Mou et al., 2016; Chen et al., 2017)
+
+* gaussian error linear unitの意味
+
+  > where ρ(·) is a gaussian error linear unit (Hendrycks and Gimpel, 2016)
+
+* Some baselines
+
+  * AttentiveNER(Shimaoka,2016)
+
+  * AFET(Ren, 2016a)
+
+  * LNR(Ren, 2016b)
+
+  * NFETC(Xu and Barbosa,2018)
+
+  
+
 written at 2019-04-24
