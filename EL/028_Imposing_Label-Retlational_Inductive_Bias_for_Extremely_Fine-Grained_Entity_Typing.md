@@ -234,6 +234,6 @@ submitted NAACL2019
   > First, there should be a large-scale train- ing set so that the derived co-occurrence statistics can reasonably reflect the true label correlations.
 
 
-  > Second, the samples themselves should also have higher label multiplicity. 
+  > Second, the samples themselves should also have higher label multiplicity.
 
-written 2018-12-02
+written at 2019-04-24
