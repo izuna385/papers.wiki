@@ -264,6 +264,6 @@ submitted NAACL2019
 
   * NFETC(Xu and Barbosa,2018)
 
-  
+
 
 written at 2019-04-24
