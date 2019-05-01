@@ -27,6 +27,10 @@ submitted ACL2018
 
 ## memo
 
+---
+
+
+
 ### Abstract
 
 * 既存のEntity Linking、Entity Typingは、flatなラベルセットへのcast であった。
