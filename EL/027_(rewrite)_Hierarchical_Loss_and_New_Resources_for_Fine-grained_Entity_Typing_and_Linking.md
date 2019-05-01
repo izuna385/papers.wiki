@@ -13,16 +13,17 @@ submitted ACL2018
 
 ## Research Question
 
-* もし既存の「良くない」モデルを改良した研究であれば、既存の研究では **何が原因で** 良い精度を出していなかったのか
+* 階層構造を考慮しない、Entity Linkingへの問題提起。
 
-* 一番根源にあるRQを書く
+  * 既存のELはラベル = flatなラベルセットと捉え、ラベル間の包含関係を考慮していない。
 
-* 要点を簡潔に
-
+    * (2018年現在は、Shimaoka,Choiらの研究もあり、そうではないように思えるが...)　→ [Imposing Label-Relational Inductive Bias](EL/028_Imposing_Label-Retlational_Inductive_Bias_for_Extremely_Fine-Grained_Entity_Typing.md) のnext to read 参照　
 
 ## Approach  
 
-* RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
+* 階層構造が非対称性を持つことによる、Complexを用いたIS-A relation及びentity embeddingの学習及び、CNNフィルタの学習を、ロスをくっつけて同時に行う。
+
+  * Entity Linkingの正解信号をentity embeddingに送っている、とも解釈できる。
 
 ## memo
 
