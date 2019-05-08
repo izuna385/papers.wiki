@@ -19,7 +19,7 @@ submitted 2019/01
 
 ## memo
 
-* Complexxのような、asymmetric関係を明示的に埋め込むことは考えない。
+* CompLexのような、asymmetric関係を明示的に埋め込むことは考えない。
 
   > we make no distinction between the embeddings of an
 entity depending on whether it appears as a subject or as an
