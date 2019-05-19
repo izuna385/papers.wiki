@@ -19,6 +19,8 @@ submitted 2019/01
 
 ## memo
 
+理論をきちんと追わないと駄目。Kolda, Bader2009も読むこと。
+
 * CompLexのような、asymmetric関係を明示的に埋め込むことは考えない。
 
   > we make no distinction between the embeddings of an
@@ -50,6 +52,5 @@ with the number of relations in a knowledge graph.
 
   の方もうまくまとまっている。
 
-![model](img/00100.png)
 
 written 2018-12-02
