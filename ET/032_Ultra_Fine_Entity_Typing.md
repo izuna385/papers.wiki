@@ -47,4 +47,27 @@ analysis (Balog and Neumayer, 2012), and coref-erence resolution (Durrett and Kl
 
   precision: DSVによるnoisy typingではprecisionは下がる。
 
+## Baseline
+
+* AttentiveNER(Shimaoka et al.,2017)を基本にしつつ、sentence/mention representionを改良したものを本論文でのベースラインにしている。
+
+  * この論文ではposition embeddingより更に簡易な location embeddingを用いている。
+
+  * word emb + location embのconcat したものをBiLSTMに入れ、各tokenに対してcontextualized representaiton を付与する。
+
+  * mentionに対しては、CNNからのcharacter-based emb 及び、attentionまで加味して計算された、pretrain word embの重み付き和の2つをconcatする。
+
+    > similar to the mention representation in a recent coreference resolution model (Lee et al., 2017)
+
+  * mention rep, context repをconcatした final representation $r = [c;m]$ を線形層に噛ませて、ソフトマックスにより各ラベルに対して二値分類、prob > 0.5 以上のものをモデルが予測したtyping labelとする。
+
+  * あまり関係ないが、Imposing label-biasに関して
+
+  https://twitter.com/penzant/status/1130286964500905984
+
+    も付記しておく。
+
+    > Most recent MRC papers only say "we propose a graph-based model and achieved sota result on multi-hop datasets"
+
+
 written 2019-05-20
