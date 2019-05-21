@@ -70,4 +70,13 @@ analysis (Balog and Neumayer, 2012), and coref-erence resolution (Durrett and Kl
     > Most recent MRC papers only say "we propose a graph-based model and achieved sota result on multi-hop datasets"
 
 
+## Multitask Objective
+
+  * タイプ別の階層を考慮した目的関数。例えば、head word（正解typing）が *inventor* であることは、*person* をfalse negativeとして扱うべきということにはならない。
+
+  * 上記のような状況を考慮するため、typing粒度別のbinを用意し、少なくとも１つはpositive labelを持つラベルについてのみupdateを行う。
+
+  (著者にmailして質問する必要あり。)
+
+
 written 2019-05-20
