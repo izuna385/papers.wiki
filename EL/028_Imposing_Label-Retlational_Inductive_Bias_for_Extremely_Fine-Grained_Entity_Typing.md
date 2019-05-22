@@ -25,7 +25,7 @@ submitted NAACL2019
 
   ![labelGCN](./img/ImposeLabelGCN.png)
 
-  #### Next to read
+#### Next to read
 
   * GCNは読まないと分からない。
 
@@ -264,6 +264,119 @@ submitted NAACL2019
 
 
   > Second, the samples themselves should also have higher label multiplicity.
+
+## 追記(2019-05-22)
+
+* Hierarchical Lossありき、事前の階層構造アノテーションが流行りそうだったという文脈でこの論文が出てきたことを考慮する必要がある。
+
+* 他ドメインに適用可能？
+
+* OntoNotesでも試した理由は何？
+
+* GCNを用いている理由は何？GCNでないと駄目だったのか？
+
+  → GCNを用いた理由: Abstractに端的に書いている。
+
+    graph propagation layerを挟むことで、label-label同士のco-occurence statics及び、label word間のsimilalityの両方をencodingしたと著者らは主張している。
+
+* なぜ構造情報を用いない？あるものなら使えばいいのでは？
+
+  * 既存のモデルであれば、label同士のcorrelationを考えていなかったために、あるmentionが "criminal" であり "police officer" でもある、といった予測をモデルが、周辺のコンテキストに引っ張られて吐き出してしまうことがあった。
+
+  * しかし、これが間違いであることは、人から見て自明である。
+
+  * それを防ぐために、explicitlyに階層構造アノテーションを、Hierarchical Lossとしてモデルに組み込むことがよく行われていた。
+
+  * Hierarchical Lossを組み込んだモデルでは、事前に誰かの手によって用意された、predifinedな構造があることが前提となる。
+
+  * この前提自体は、KB-guidedなDistant supervisionを考えれば、practicalでないということはなく、現実には一応即してはいる。
+
+  * しかし、そもそもKBとは永遠に未完成なものである。
+
+  * pre-definedな階層構造ありきのモデルでは、unseen typesには対応できない。
+
+  * Choi et al 2018(Ultra-fine Entity typing)がその状況に対応する。
+
+  * このデータセットでは、そもそもKnowledge Base に含まれてはいないtypingが多く存在するので、階層構造の反映やHierarchical Lossありきのモデルで対応することは不可能である。
+
+  * (繰り返すが)これが、先に述べた、より現実的な設定と対応していることになる。だから、構造情報をこのモデルでは用いない。
+
+  （主張するストーリーの下では、用いてはならない。）
+
+* > We propose a novel *label-relational inductive bias, represented by a graph propagation layer* that operates in the latent label space.
+
+  これを説明できるか？
+
+* *attention-based mention-context matching module*
+
+　これを説明できるか？
+
+* Context-awareなtypingを行うことの重要性は？
+
+
+  * Fine-grained Entity typing自体は、これまでは簡単なDS(特徴量をある程度生成して参考にはするが、基本的にはcontextは考慮しないモデル)でFreebaseからラベルを擬似正解として取ってくるモデルでもいけた。
+
+  * Gillick,2014らによる、contextを無視したtyping付与モデルの欠点指摘
+
+  * Shimaoka,2016らによる、context attention ありのtyping モデル。
+
+* Typing同士のcorrelationを考慮することの重要性は？
+
+  * Shimaoka,2017 では事前構造情報アノテーションはないが階層構造は考慮している（？）
+
+    → https://www.aclweb.org/anthology/E17-1119
+
+      この論文では、Hierarchical type structureはそれぞれのデータセット(OntoNotes, FIGER)でpre-definedなものを使用。
+
+  本研究では、上記の論文とは異なり、事前に決められたtyping構造情報を用意しない。
+
+  * そのかわりに、 *relational bias on model parameters* をモデルに課す.
+
+
+    * これにより、label decodingの負担がなくなると書いてあるが、GCNでも同じでは？
+    GCNでは、node(pretrained word embeddingを付与されたtyping ノード)を畳み込むことで、直接labelの情報がdecode されることを言おうとしているのだろうか？
+
+    → 階層構造をいちいち反映させるロスを加えること、つまり、階層構造を反映するencoder-decoderモデルの負担が減ることを、*which does not introduce extra burder on label decoding* と言っていると考えられる。
+
+# タスクと評価指標、input, output
+
+* sentenceの集合
+
+  アノテーションに、mentionの位置、スパン情報、正解typeの３つが含まれる。
+
+  mention は6000, train/dev/test = 2000/2000/2000
+
+  評価指標はF値あるいはP-Rcurve
+
+# なぜbilinear affinity matrix を用いる?
+
+  * hidden dim の各次元同仕でattentionを取るイメージ
+
+    あるいは、KGembで用いるRESCAL等を考えても良い。
+
+* GCNを用いた理由は？
+
+  * 最後のsoftmaxに掛けるために、mentionをdecodeして得られた行列 $W_0$ は、そのままtype embedding matrixとも見て取れる。
+
+  * しかし、このままでは、結局 $f$ の出力までに存在するモデルパラメータでしか、ラベル同士のcorrelationを捉えることができず、そのcorrelationも非自明なものである。
+
+  * この論文の最大の肝は、**$f$ の出力にかかるtype matrix $W_0$ に対してGCNを噛ませ、label correlation を捉えようとした点** にあると考えることができる。
+
+* Label Graph Construction の意味は？
+
+  * そもそも、これまでの事前type階層構造グラフにおいて、edgeが保有する意味が不明。
+
+  * 本論文では、ある1mention予測において２つのtypeが共起する場合、そこにedge を引くことでグラフを構築する。
+
+  * 見立てるのであれば、隣接行列であり、type間のedgeは共起を表す。edgeは共起統計も反映したものでなくてはならない。
+
+    あるtypeA, typeB の共起確率が typeA, typeC の共起確率より大きいのであれば、その情報も反映したグラフでなくてはならない。
+
+  * 共起頻度をカウントして正規化している？→実装を見る必要あり。
+
+  
+
+
 
 
 
