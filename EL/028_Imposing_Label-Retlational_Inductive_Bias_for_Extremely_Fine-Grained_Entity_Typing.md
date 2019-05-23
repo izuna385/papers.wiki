@@ -374,10 +374,28 @@ submitted NAACL2019
 
   * 共起頻度をカウントして正規化している？→実装を見る必要あり。
 
-  
 
+### この論文の最も重要な貢献
 
+https://www.youtube.com/watch?v=LFSR27BaNIQ
+Steve Purves - Graph Convolutional Networks for Node Classification
 
+GCNの普通の文脈では、(9)式で言うところのW0 は学習されない。
+(9) 式で言うところのT が学習される。
+
+* https://www.experoinc.com/post/node-classification-by-graph-convolutional-network
+
+  などを見れば分かりやすい。
+
+  上記のページで言う、Hは, node embedding matrix
+
+  ここが、今回のこの論文では、type embedding matrixになっている！！！
+
+### another memo
+
+  $$p= \sigma(\space H_0^{\space'}   \space \space f_{mention})$$
+
+  $$H_0^{\space'} = \tilde{D}^{-\frac{1}{2}}\tilde{A}\tilde{D}^{-\frac{1}{2}}\space H_0 \space W_0$$
 
 
 
