@@ -26,6 +26,6 @@ submitted 2018/09
 
 * Model
 
-![model](img/00100.png)
+![model]()
 
 written 2018-12-02

@@ -29,3 +29,5 @@ $$ dim2 \to dim 3 \to ... dim F^l$$
   https://qiita.com/niisan-tokyo/items/a94dbd3134219f19cab1
 
   https://speakerdeck.com/niisantokyo/ci-yuan-die-miip-mihuirutaniyoruyin-sheng-detafalseotoenkoda?slide=65
+
+## Next to read

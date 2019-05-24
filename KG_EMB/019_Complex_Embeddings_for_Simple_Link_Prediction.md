@@ -1,31 +1,23 @@
-[title](https://linklink)
+[Complex Embeddings for Simple Link Prediction](https://arxiv.org/pdf/1606.06357.pdf)
 
-submitted 2018/09
+submitted 2016?
 
-
-[code](https://linklink)
+Code: Do google
 
 ## Task
 
-* The simpler, the better.
+* 関係データ学習
 
 ## Research Question
 
-* もし既存の「良くない」モデルを改良した研究であれば、既存の研究では **何が原因で** 良い精度を出していなかったのか
-
-* 一番根源にあるRQを書く
-
-* 要点を簡潔に
-
+* asymmetricな関係まで取り入れた場合のパラメータ爆発を抑えつつ、aymmetricな関係を捉えたい。
 
 ## Approach  
 
-* RQに対応するアプローチと、なぜそのアプローチが有効であるか、なぜそのアプローチを採用したかを書く。
+* Hermitian dot productが順序によってasymmetricな操作になることから着想を得た、complex embeddingの各entityへの付与と学習を行う。
 
 ## memo
 
-* Model
+* コードはPyTorch、その他種々の実装が存在する。
 
-![model](img/00100.png)
-
-written 2018-12-02
+written 2019-05-01

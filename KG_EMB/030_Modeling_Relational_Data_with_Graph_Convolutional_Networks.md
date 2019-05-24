@@ -31,6 +31,8 @@ code:Tensorflow,pytorch
 
 ## memo
 
+ DMLA で図解する予定
+
 ### Abstract
 
 * タスクはEntity ClassificationとLink Predictionの２つ
@@ -94,6 +96,8 @@ to predict labeled edges.
 * Link prediction resultではFB15-kのリークを考慮したデータセットの説明、種々のデコーダ(DistMult以外)での比較を行っている。
 
 * Table5 で、DistMultのみをデコーダとしてLinkPredictionを行うと、GCN層ありと比較してパフォーマンスが著しく落ちていることは、注目に値する。
+
+
 
 
 written 2019-05-08
