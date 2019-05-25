@@ -97,7 +97,13 @@ to predict labeled edges.
 
 * Table5 で、DistMultのみをデコーダとしてLinkPredictionを行うと、GCN層ありと比較してパフォーマンスが著しく落ちていることは、注目に値する。
 
+### 追記　2019-05-24
 
+ * GCN, 意味なし？
+
+   https://arxiv.org/abs/1905.09550
+
+   本論文(Modeling Relational...)relationのinformationまで加味しているので、意味はあると思われるが
 
 
 written 2019-05-08
