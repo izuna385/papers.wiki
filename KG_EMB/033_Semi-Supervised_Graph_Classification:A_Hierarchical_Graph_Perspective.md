@@ -165,8 +165,149 @@ submitted at WWW2019
 
   $$ \min \zeta(G_l) + \zeta(G_u) \tag{1}$$
 
-    * $\zeta(G_l)$ : 
+    * $\zeta(G_l)$ : supervised loss
 
-　     
+　　　
 
-* supervised loss である
+* supervised loss である $\zeta(G_l)$ は更に
+
+  $$ \zeta(G_l) = \sum_{g_i \in G_l} (\mathcal{L}(y_i,\psi_i) + \mathcal{L}(y_i, \gamma_i)))$$
+
+
+* 一方で $\zeta(G_u)$ は IC, HC それぞれの予測に対するKL-divによって定義される。
+
+#### 3.2 Design of Classifiers
+
+* IC(graph Instance Classifier) は graph instance $g_i$ をembeddingに変換した $e_i$ を入力に受け取る。
+
+* HC(graph Hierarchical Classifier) は $g_i$ の集合行列及び、 $g_i$ 同士の隣接行列 $\Theta$ を入力に受け取る。
+
+* NOTATION
+
+  $$e_i, \psi_i = IC(A_i, X_i)$$
+
+  $$E = \{e_i\}_{i=1}^{L+U}, \space\Gamma=\{\gamma_i\}_{i=1}^{L+U}$$
+
+  $$\Gamma = HC(E, \Theta)$$
+
+##### 3.2.1 Discriminative graph Embeddings
+
+* Graph embedding 獲得における3つの問題点
+
+  * Permutation Invarianceについては
+
+    https://github.com/yoheikikuta/paper-reading/issues/6#issuecomment-369275468
+
+  * Size Invariance
+
+  * Node Importance
+
+* self-attentive 機構を用いて、各 $g_i$ に対して embedding $e_i$ を獲得する。
+
+  * $\to$ Graph Attentive networks[18]
+
+* (5)式で表されるように、この論文では2層のネットワーク
+
+  学習されるのは一層目の $W_0$, 二層目の $W_1$
+
+* [17] では、GCN＝Laplacian smoothing operator for node features over graph structures という指摘がある。
+
+* 1 graph instance $g_i$ に対して、(5)式から、GCNを2層噛ませたあとの、 $g_i$ 内の node feature representation matrix $H$ を得る。
+
+* $H$ 自体には、$g_i$ 内のnode importance は加味されていないことに注意する。
+
+* $W_0 \in \phi \times h$
+
+  * $\phi$ : Hierarchical graph 全てのnode が持つ、node feature の次元
+
+  * $h$ : 隠れ層の次元
+
+  * $v$ : 最終的に、Hierarchical Graph 内のnodeあるいは、各 $g_i$ 内 のnode が持つ feature dim
+
+* $S: r \times n$
+
+  * 1つのgraph内の各nodeに対する重み付けを、 $r$ 人の専門家で判断する、という解釈。
+
+  * 各 $g_i$ でそれぞれattentionが学習されるなら、それぞれの $g_i$ に対して $W_{s1}, w_{s2}$ が用意されるということ？（ここが不明。）
+
+    * [18] を読む必要あり。
+
+     　
+
+* $e: r \times v$
+
+  * $g_i$ に対する embedding vector
+
+  * attention は node feature のみに依存し、隣接行列などの構造情報に依存していないことに注意する。
+
+  * self-attention mechanism について再び調べる必要あり。
+
+    self-attentive mechanism  についての分かりやすい図
+
+    https://speakerdeck.com/fhiro/zui-jin-falseshen-ceng-xue-xi-niokeruattentionji-gou-cvtonlpwozhong-xin-ni
+
+* Node importance が各グラフに対して似通ってしまうことのないように、正則化を(8)式によって加える。
+
+  * Frobenius norm of a matrix
+
+#### 3.2.2 Graph-based classification
+
+* Hierarchical Graph に対して再びGCNを二層噛ませる。
+
+  * この時、各 $g_i$ から得られた $e_i$  が　GCN で言うところのnode feature に相当する。
+
+  * 最終的に、Hierarchical Graph 内の各 graph instance に対して、クラス確率行列 $\Gamma$ を得る。
+
+
+### 3.3 The Proposed SEAL_CI Model
+
+* 現実的な設定では、labeled graph instance は非常に少ない。よって、IC/HC をiterative に学習させる。
+
+  * [20,27]に拠れば、global optimum には到達しないかもしれないが、この方法は有効であると述べられている。
+
+#### 3.3.1
+
+  * Cautious inference in collective classification[20] の案に則り、$t\lambda$ most confident predicted label を用いて $t+1$ step目のtrain を行うとしている。
+
+  * SEAL-Cautious Iteration(CI)
+
+  * $lambda$ は一回のstep で更新する、unlabeled graph instance の個数のこと？
+
+
+### 3.4 SEAL-AI Model
+
+* active learning について調べる必要あり。
+
+  * Budget?
+
+    * https://www.slideshare.net/kanojikajino/ss-43890991
+
+      p23
+
+      限られた予算の中で、アノテーションを要求し追加学習する、という舞台設定。
+
+   * > In active learning, the choice of candidate generator is a key component.
+
+   * これまでのtrain data とは最も違う分布を持つデータのトップ $k$ instances を学習に使うということ？
+
+### 3.5 Complexity Analysis
+
+  * 結論: node数に対してlinear
+
+## 4 Experiments
+
+  * 1つのgraph instances に対して、$r \times v$ の行列が吐き出されることに注意する。
+
+    $r$ とは？ attentionを付ける専門家の人数次元
+
+### 4.1 Performance of SAGE
+
+  PROTEINS, D&D データによる実験
+
+### 4.2 SEAL-C/AI on Synthetic data
+
+#### 4.2.1 synthetic data generation
+
+  * Cora dataset has 2708 citation papers which are connected by the citation relationships.
+
+  * Cora has 7 classes so we adopt 7 different graph generation algorithms.
