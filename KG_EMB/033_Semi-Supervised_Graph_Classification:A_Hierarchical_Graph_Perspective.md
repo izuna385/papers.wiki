@@ -133,7 +133,7 @@ submitted at WWW2019
         * $X$ includes all node features in $g$  
 
           　
-* g $\in G$ : labelを持つ場合は *labeled graph*, 持たない場合、*unlabeled*
+* $g$ $\in G$ : labelを持つ場合は *labeled graph*, 持たない場合、*unlabeled*
 
   * label を保つ場合、one-hot vector $y \in \{0,1\}^c$ がlabelになる。
 
@@ -224,15 +224,15 @@ submitted at WWW2019
 
   * $v$ : 最終的に、Hierarchical Graph 内のnodeあるいは、各 $g_i$ 内 のnode が持つ feature dim
 
+    * GCNを噛ませたあとであることに注意する。
+
 * $S: r \times n$
 
   * 1つのgraph内の各nodeに対する重み付けを、 $r$ 人の専門家で判断する、という解釈。
 
-  * 各 $g_i$ でそれぞれattentionが学習されるなら、それぞれの $g_i$ に対して $W_{s1}, w_{s2}$ が用意されるということ？（ここが不明。）
-
     * [18] を読む必要あり。
 
-     　
+
 
 * $e: r \times v$
 
@@ -271,10 +271,10 @@ submitted at WWW2019
 
   * SEAL-Cautious Iteration(CI)
 
-  * $lambda$ は一回のstep で更新する、unlabeled graph instance の個数のこと？
+  * $\lambda$ は一回のstep で更新する、unlabeled graph instance の個数
 
 
-### 3.4 SEAL-AI Model
+### 3.4 SEAL-AI Model
 
 * active learning について調べる必要あり。
 
@@ -311,3 +311,76 @@ submitted at WWW2019
   * Cora dataset has 2708 citation papers which are connected by the citation relationships.
 
   * Cora has 7 classes so we adopt 7 different graph generation algorithms.
+
+  * $\Theta$(how to define adjacency matrix) については、著者にメールして返答待ち。
+
+#### 4.2.2 Visualization
+
+* SAGE にはGCNも含まれる。test data をSAGEに通したあとのgraph instance embedding を可視化している。
+
+#### 4.2.3 Baselines and Metrics
+
+* ()
+
+#### memo
+
+* attention weight matrix
+
+  $W_{s1},W_{s2}$
+
+  は当然ながら、$n$ には非依存
+
+* 何に使うか？
+
+  * Hierarhical graph におけるgraph classification という問題設定自体は、自分のEntity Typing タスクに活かすことは難しそうではある。
+
+  * 実際のEntity typing の舞台設定における半教師学習
+
+  * グラフのnodeをnode情報あるいは、GCNを通したあとのnode情報のみから classification する、というのがこれまでの node classification task
+
+    * これに加えて、2つのclassifier の整合性が取れるような学習を行えば、より良いtype embedding が獲得される可能性がある?
+
+  * Entity Typing Correlation を上手く捉えるのに、GAT は有用
+
+    * Hierarchical graph に釣られてしまった感がある。読む論文のchoiceについては、吟味すべき。
+
+    * この論文ではgraph instance 同士をつなげるのは人と人のconnection であるが、Hierarchical typing の場合、
+
+      * graph instance をどう定義する?
+
+      * graph-graph 間のconnection をどう定義する?
+
+      * graph instance の正解は何?
+
+    という問題がある、よってFine-grained entity typing (Hierarchical annotation 無し) には適用することは難しい...
+
+* 結論: すぐに自分のタスクに適用することは難しいが、こういう舞台設定があるというのに気づけたことは、どこかで活かせれば良い。
+
+
+---
+
+* 全部まとめた表がほしい！
+
+  * Fig1 + 2 + 3
+
+  * 全てのNOTATION
+
+* 入出力
+
+* permutation invariance?
+
+* $v$は全てのノードが持つ、**GCNを噛ませたあとの**特徴量次元
+
+  * かませる前は $\phi$
+
+* intractable: 扱いにくい
+
+* SEAL-AI では、最もHCとICのdisagreement loss が高くなってしまうものをtrainにしている。(6行目)
+
+  * SVM　の例を出してあげる。
+
+* GAT の簡単な説明
+
+* 4.2 の舞台設定がわからず。
+
+PC 2台用意する。
