@@ -133,7 +133,7 @@ submitted at WWW2019
         * $X$ includes all node features in $g$  
 
           　
-* $g$ $\in G$ : labelを持つ場合は *labeled graph*, 持たない場合、*unlabeled*
+* $g$ $\in G$ : labelを持つ場合は *labeled graph* $(G_l)$, 持たない場合、*unlabeled* $G_u$
 
   * label を保つ場合、one-hot vector $y \in \{0,1\}^c$ がlabelになる。
 
@@ -144,7 +144,7 @@ submitted at WWW2019
   * すなわち, $G = G_l \cup G_u$, $|G_l| = L, |G_u| = U$
 
   　
-* $g \in G$ 同士の隣接行列を $\Theta$ とする。
+* $g_i,g_j \in G$ adjacency matrix $\Theta$
 
 * Figure 1 で言うところの $g_C,g_D$ を、$\Theta$ 及び $G_l$ から推定することが、今回のタスクである。
 
@@ -288,7 +288,7 @@ submitted at WWW2019
 
    * > In active learning, the choice of candidate generator is a key component.
 
-   * これまでのtrain data とは最も違う分布を持つデータのトップ $k$ instances を学習に使うということ？
+   * これまでのtrain data によって作られたIC, HCが、別々のpredictionを行うようなサンプルに対して、アノテーションを要求するということ。
 
 ### 3.5 Complexity Analysis
 
@@ -380,7 +380,3 @@ submitted at WWW2019
   * SVM　の例を出してあげる。
 
 * GAT の簡単な説明
-
-* 4.2 の舞台設定がわからず。
-
-PC 2台用意する。
