@@ -27,6 +27,11 @@ submitted at WWW2019
 
   の2つのclassifierを、iterative(semi-supervised) に訓練する。
 
+---
+## supplement slide for paper-reading presentation
+
+  * https://speakerdeck.com/izuna385/semi-supervised-graph-classification-a-hierarchical-graph-perspective-www19
+
 ## memo
 
 ### Abstract
@@ -381,7 +386,3 @@ submitted at WWW2019
   * SVM　の例を出してあげる。
 
 * GAT の簡単な説明
-
-## 発表補足資料
-
-  * https://speakerdeck.com/izuna385/semi-supervised-graph-classification-a-hierarchical-graph-perspective-www19
