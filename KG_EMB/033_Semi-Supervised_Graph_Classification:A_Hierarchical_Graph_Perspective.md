@@ -358,6 +358,7 @@ submitted at WWW2019
 
 
 ---
+## 発表の準備に向けた補足資料
 
 * 全部まとめた表がほしい！
 
@@ -380,3 +381,7 @@ submitted at WWW2019
   * SVM　の例を出してあげる。
 
 * GAT の簡単な説明
+
+## 発表補足資料
+
+  * https://speakerdeck.com/izuna385/semi-supervised-graph-classification-a-hierarchical-graph-perspective-www19
