@@ -1,7 +1,6 @@
 [title](https://linklink)
 
-submitted 2018/09
-
+submitted at conference name  2018/09
 
 [code](https://linklink)
 
