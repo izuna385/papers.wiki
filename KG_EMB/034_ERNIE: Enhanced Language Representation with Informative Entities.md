@@ -40,7 +40,7 @@ code: link in paper
 
 * corpra + KG to BERT
 
-* 先にTransEでpretrain embedding(from KG structure/relation) を用意しておいて、それをKnowledgeable Encoder に突っ込む。
+* 先にTransEでpretrain embedding(from Wikipedia KG structure/relation) を用意しておいて、それをKnowledgeable Encoder に突っ込む。
 
   * Knowledgeable Encoder 内で、対応するword-entity が存在すればその部分を
 
