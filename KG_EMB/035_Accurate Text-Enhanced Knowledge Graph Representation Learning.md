@@ -18,6 +18,11 @@ code: None?
 
 * triplet及び、各triplet内entity が持つdescriptionとのmutual attention 機構を提案した。
 
+### model
+
+* relation のhidden vector に応じてentity description へattention
+
+* ハイパラによって、attentionされたr,h,tをどれくらい重視するかの調整。
 
 ## memo
 
